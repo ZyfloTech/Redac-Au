@@ -24,5 +24,6 @@ export default defineConfig({
   trailingSlash: 'never',
   build: { format: 'file' },
   integrations: [sitemap()],
+  devToolbar: { enabled: false },
   vite: { plugins: [chatInDev] },
 });

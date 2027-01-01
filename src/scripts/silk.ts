@@ -13,10 +13,10 @@ void main(){
   }
   float fold = pow(.5 + .5 * sin(p.x + p.y * 1.4), 3.);
   float edge = pow(.5 + .5 * sin(p.x * 2.2 - p.y), 9.);
-  vec3 navy = vec3(.024, .086, .239);
-  vec3 blue = vec3(.063, .30, .72);
+  vec3 deep = vec3(.055, .290, .700);
+  vec3 blue = vec3(.082, .376, .847);
   vec3 cyan = vec3(.16, .67, .886);
-  vec3 c = mix(navy, blue, fold * .75) + cyan * edge * .14;
+  vec3 c = mix(deep, blue, fold) + cyan * edge * .05;
   gl_FragColor = vec4(c, 1.);
 }`;
 
