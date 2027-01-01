@@ -1,0 +1,143 @@
+---
+import Base from '../layouts/Base.astro';
+import TopText from '../components/TopText.astro';
+import Pic from '../components/Pic.astro';
+import Arrow from '../components/Arrow.astro';
+import Stats from '../components/Stats.astro';
+import Trust from '../components/Trust.astro';
+import { site } from '../data/site';
+import { services } from '../data/services';
+
+const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || '';
+const faqs = [
+  { q: 'Can I book outside business hours?', a: 'Yes. We arrange appointments around your availability, including weekends and after hours.' },
+  { q: 'Do you work with individuals and sole traders?', a: 'Yes. We prepare personal and sole trader tax returns, help with your ABN and GST, and explain your PAYG instalments and deductions.' },
+  { q: 'Can you prepare our BAS?', a: 'Yes. We work out the GST payable, complete the BAS form, prepare the supporting documents and calculations, and advise on the timing of payments and refunds.' },
+  { q: 'Can you look after an SMSF?', a: 'Yes. We prepare the fund’s annual accounts and member statements, arrange an approved auditor, and help prepare the annual lodgement.' },
+  { q: 'Do you help set up companies and trusts?', a: 'Yes. We guide you through company registration with ASIC, and help draft formal partnership agreements and trust deeds.' },
+  { q: 'Do you audit not-for-profit organisations?', a: 'Yes. We provide audits and reviews of financial statements for not-for-profit organisations, as well as public and private companies.' },
+  { q: 'We are based overseas. Can you help us start in Australia?', a: 'Yes. We help international businesses register in Australia, from large listed companies to smaller firms opening a regional office.' },
+];
+---
+
+<Base title="Contact Us" description="Call (03) 8372 4008 or email Redac & Associates in Derrimut, Victoria, to talk about tax, accounting, finance or company registration.">
+  <TopText text="Tell us what you need. Appointments are available on weekends and after hours." />
+
+  <section class="layer ribbed">
+    <Pic name="ribbed" alt="" eager quality={45} />
+    <div class="wrap contact stack">
+      <h1 class="h1" data-reveal="lines">Contact Us</h1>
+      <div class="split">
+        <div class="stack contact-info">
+          <p data-reveal="fade">Talk to our team about your tax, accounting or business plans, and find out how we can help.</p>
+          <div class="stack contact-list">
+            <div data-reveal="fade"><h2 class="label">Call us</h2><a class="h4 rise" href={site.phoneHref}>{site.phone}</a></div>
+            <div data-reveal="fade"><h2 class="label">Email us</h2><a class="h4 rise" href={`mailto:${site.email}`}>{site.email}</a></div>
+            <div data-reveal="fade">
+              <h2 class="label">Address</h2>
+              <address class="h4">{site.address.map((l) => <>{l}<br /></>)}</address>
+              <a class="go" href={site.map} target="_blank" rel="noopener">Get directions<Arrow /></a>
+            </div>
+          </div>
+        </div>
+        <form class="stack form" id="contact-form" action={endpoint || undefined} method="post" data-endpoint={endpoint} data-email={site.email} data-reveal="fade">
+          <h2 class="h4">Send us a message</h2>
+          <div class="form-grid">
+            <div class="field"><label class="label" for="first">First name*</label><input class="input" id="first" name="First name" autocomplete="given-name" required /></div>
+            <div class="field"><label class="label" for="last">Last name</label><input class="input" id="last" name="Last name" autocomplete="family-name" /></div>
+            <div class="field"><label class="label" for="phone">Phone*</label><input class="input" id="phone" name="Phone" type="tel" autocomplete="tel" required /></div>
+            <div class="field"><label class="label" for="email">Email*</label><input class="input" id="email" name="Email" type="email" autocomplete="email" required /></div>
+            <div class="field full">
+              <label class="label" for="interest">What are you interested in?</label>
+              <select class="input" id="interest" name="Interested in"><option value="">Choose a service</option>{services.map((s) => <option>{s.name}</option>)}</select>
+            </div>
+            <div class="field full"><label class="label" for="message">Message</label><textarea class="input" id="message" name="Message" maxlength="5000"></textarea></div>
+          </div>
+          <div class="trap" aria-hidden="true"><label>Leave this empty<input name="_gotcha" tabindex="-1" autocomplete="off" /></label></div>
+          <button class="btn" type="submit">Submit Message</button>
+          <p class="form-note" role="status" hidden></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="layer dark proof">
+    <Pic name="skyscraper" alt="" />
+    <div class="wrap split">
+      <div class="stack">
+        <h2 class="h3" data-reveal="lines">A track record built on experience, knowledge and results</h2>
+        <Stats />
+      </div>
+      <div class="proof-text">
+        <p data-reveal="fade">Our team combines financial and legal expertise. Our accountants cover taxation, reporting, business valuation, forensic accounts, auditing and corporate finance, and our solicitor has practised in Victoria for over 25 years.</p>
+        <p data-reveal="fade">We focus on personal solutions that meet the specific needs of each client, and we aim to make things as easy as possible for you.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="layer dark">
+    <div class="band" aria-hidden="true"></div>
+    <div class="wrap split faq">
+      <h2 class="h2" data-reveal="lines">Frequently Asked Questions</h2>
+      <div class="stack">
+        <p class="soft" data-reveal="fade">Answers to common questions, to help you get started.</p>
+        <div class="faq-list">
+          {faqs.map((f, i) => (
+            <div class="faq-item" data-reveal="fade">
+              <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls={`faq-${i}`}>{f.q}<svg viewBox="0 0 16 16" stroke="currentColor" aria-hidden="true"><path d="M8 1v14M1 8h14"></path></svg></button></h3>
+              <div class="faq-a" id={`faq-${i}`}><p>{f.a}</p></div>
+            </div>
+          ))}
+        </div>
+        <div class="stack faq-cta">
+          <h3 class="h3">Still have questions?<br />Our team is ready to help.</h3>
+          <a class="btn" href={site.phoneHref}>Call {site.phone}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Trust />
+</Base>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#contact-form')!;
+  const note = form.querySelector<HTMLElement>('.form-note')!;
+  const button = form.querySelector<HTMLButtonElement>('button')!;
+  const { endpoint, email } = form.dataset;
+
+  const prefill = new URLSearchParams(location.search).get('email');
+  if (prefill) form.querySelector<HTMLInputElement>('#email')!.value = prefill;
+
+  const say = (text: string) => {
+    note.hidden = false;
+    note.textContent = text;
+  };
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const data = new FormData(form);
+    if (data.get('_gotcha')) return;
+
+    if (!endpoint) {
+      const body = [...data].filter(([k, v]) => k !== '_gotcha' && v).map(([k, v]) => `${k}: ${v}`).join('\n');
+      const subject = `Website enquiry from ${data.get('First name')}`;
+      location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      say(`Your email app should now open with your message ready to send. If it does not, please email ${email}.`);
+      return;
+    }
+
+    button.disabled = true;
+    say('Sending your message…');
+    try {
+      const res = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+      if (!res.ok) throw new Error(String(res.status));
+      form.reset();
+      say('Thank you. We have received your message and will be in touch.');
+    } catch {
+      say(`We could not send your message. Please try again, or email ${email}.`);
+    } finally {
+      button.disabled = false;
+    }
+  });
+</script>

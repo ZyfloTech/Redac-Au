@@ -1,0 +1,79 @@
+---
+import Base from '../layouts/Base.astro';
+import TopText from '../components/TopText.astro';
+import LoopVideo from '../components/LoopVideo.astro';
+import Pic from '../components/Pic.astro';
+import Cta from '../components/Cta.astro';
+
+const profiles = [
+  {
+    video: 'independent',
+    title: 'Individuals & Sole Traders',
+    text: 'People who want a correct return, the deductions they are entitled to, and a straight answer about their ABN, GST or PAYG.',
+    list: ['Personal income tax returns', 'ABN and GST advice', 'PAYG instalments', 'Investment property income'],
+  },
+  {
+    video: 'meeting',
+    title: 'Companies & Corporate Clients',
+    text: 'Established businesses that need dependable bookkeeping, financial statements and tax planning to support smooth management.',
+    list: ['Financial statements and annual returns', 'Fringe benefits and capital gains tax', 'Assurance and audit', 'Corporate administration'],
+  },
+  {
+    video: 'team',
+    title: 'Partnerships, Trusts & SMSFs',
+    text: 'Partners, trustees and fund members who want the right structure in place to protect business and family assets.',
+    list: ['Partnership agreements and trust deeds', 'Distribution statements', 'SMSF accounts and audit liaison', 'Tax for partners and trustees'],
+  },
+  {
+    video: 'tower',
+    title: 'International Businesses',
+    text: 'Overseas companies setting up in Australia, from large listed groups to smaller firms opening a regional sales or administrative office.',
+    list: ['Foreign company registration', 'ASIC registration and filings', 'Setting up a bank account', 'GST on cross-border transactions'],
+  },
+];
+---
+
+<Base
+  title="Who We Help"
+  description="Redac & Associates works with individuals, sole traders, companies, partnerships, trusts, SMSFs and international businesses setting up in Australia."
+>
+  <TopText text="Individuals, sole traders, partnerships, trusts, companies and not-for-profit organisations." />
+
+  <section class="reveal-hero">
+    <div class="reveal-mask">
+      <div class="wrap">
+        <h1 class="label">Who we help</h1>
+        <p class="h2" data-reveal="lines">We help people and businesses with very different goals, <em>and give each of them advice that fits their specific needs.</em></p>
+      </div>
+    </div>
+    <div class="reveal-pin">
+      <Pic name="melbourne" alt="Melbourne skyline at dusk above the Yarra River" eager />
+      <div class="reveal-cap">
+        <div class="wrap split" data-reveal="fade">
+          <p>We recognise that each client has different goals and objectives.</p>
+          <h2 class="h2">Client<br />profiles</h2>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="layer profiles">
+    {profiles.map((p, i) => (
+      <section class="profile">
+        {i === 0 && <div class="band low" aria-hidden="true"></div>}
+        <div class="wrap split">
+          <div class="media"><LoopVideo name={p.video} /><div class="curtain"></div></div>
+          <div class="stack profile-copy">
+            <h2 class="h2" data-reveal="lines">{p.title}</h2>
+            <div class="stack">
+              <p data-reveal="fade">{p.text}</p>
+              <ul class="h4 bullets" data-reveal="fade">{p.list.map((l) => <li>{l}</li>)}</ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    ))}
+  </div>
+
+  <Cta line="Not sure where" serif="you fit?" text="Every client is different. Tell us about your situation and we will shape our service around it." />
+</Base>

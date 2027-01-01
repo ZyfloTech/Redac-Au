@@ -1,0 +1,180 @@
+---
+import Base from '../layouts/Base.astro';
+import TopText from '../components/TopText.astro';
+import LoopVideo from '../components/LoopVideo.astro';
+import Pic from '../components/Pic.astro';
+import Arrow from '../components/Arrow.astro';
+import Trust from '../components/Trust.astro';
+import InsightCard from '../components/InsightCard.astro';
+import Cta from '../components/Cta.astro';
+import { groups, servicesIn } from '../data/services';
+import { insights } from '../data/insights';
+
+const tilts = [15, -7, 20, 5, -10, -5, 10];
+let n = 0;
+const offer = groups.map((g) => ({ ...g, items: servicesIn(g.id).map((s) => ({ ...s, tilt: tilts[n++ % tilts.length] })) }));
+
+const values = [
+  { image: 'smsf', line: 'Over 20 Years of Experience', note: 'In taxation, financial reporting, auditing and corporate finance.' },
+  { image: 'business-plan', line: 'Accounting & Legal Expertise', note: 'Accountants and a practising solicitor on one team.' },
+  { image: 'airport', line: 'Local Knowledge, Global Reach', note: 'Support for Australian clients and businesses arriving from overseas.' },
+  { image: 'tall-tower', line: 'Personal, Practical & Timely Advice', note: 'Solutions shaped around the needs of each client.' },
+];
+
+const who = [
+  { image: 'tax-individual', alt: 'Woman working through documents at a desk', title: 'Individuals & Sole Traders', text: 'Income tax returns, ABN and GST help, and friendly advice at a time that suits you, including weekends and after hours.' },
+  { image: 'workshop', alt: 'Three people talking beside workshop equipment', title: 'Companies & Corporate Groups', text: 'Bookkeeping, financial statements, tax planning and corporate administration that keep management running smoothly.' },
+  { image: 'partnership-trust', alt: 'Two people shaking hands over a desk', title: 'Partnerships, Trusts & SMSFs', text: 'The right agreements, deeds and annual accounts to protect business and family assets.' },
+  { image: 'melbourne-bridge', alt: 'Melbourne skyline and Princes Bridge over the Yarra River', title: 'International Businesses in Australia', text: 'Company registration and ASIC support for overseas businesses opening an Australian office.' },
+];
+
+const steps = [
+  { n: '01', title: 'Understand your needs', text: 'Each client has different goals. We take the time to understand yours, along with your structure and obligations, before we recommend anything.', video: 'meeting' },
+  { n: '02', title: 'Give clear advice', text: 'We explain your options in plain language, with practical recommendations that help you reach your objectives efficiently and cost-effectively.', image: 'tax-corporate', alt: 'Three colleagues smiling during a review meeting' },
+  { n: '03', title: 'Keep you up to date', text: 'Tax rules change. We keep you informed when they do, and advise on the right steps to take, so your business stays compliant as it grows.', image: 'handshake', alt: 'Two people shaking hands in a bright office' },
+];
+---
+
+<Base
+  title="Tax, Accounting & Business Advice in Melbourne"
+  description="Redac & Associates prepares financial reports, tax returns and BAS, and advises on project finance, company registration and compliance across Australia."
+  darkNav
+>
+  <TopText light text="Professional services for individuals, sole traders, partnerships, trusts and companies." />
+
+  <section class="hero dark">
+    <div class="hero-bg"><LoopVideo name="hero" eager /></div>
+    <div class="hero-shade" aria-hidden="true"></div>
+    <div class="wrap hero-main stack centre">
+      <div class="stack centre hero-head">
+        <p class="label soft" data-hero="label">Tax consultants and business advisers</p>
+        <h1 class="h1" data-hero="title">Tax, Accounting &amp; Advisory<br /><em>for Growing Businesses</em></h1>
+      </div>
+      <a class="btn" href="/contact" data-hero="button">Book a Consultation</a>
+    </div>
+    <div class="hero-foot">
+      <div class="wrap split">
+        <div class="stack">
+          <p data-hero="note">More than 640 happy clients, and over 20 years of experience.</p>
+          <div class="hero-scroll" data-hero="scroll">
+            <span class="label">Scroll to explore</span>
+            <svg viewBox="0 0 12 16" fill="none" stroke="currentColor" aria-hidden="true"><path d="M6 1v13.500M1 9.500l5 5 5-5"></path></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="layer">
+    <div class="band" aria-hidden="true"></div>
+    <div class="wrap offer stack centre">
+      <div class="offer-head stack centre">
+        <h2 class="h2" data-reveal="words">Our <em>Services</em></h2>
+        <p class="soft" data-reveal="fade">Everything you need to report accurately, stay compliant and plan ahead.</p>
+      </div>
+      <div class="offer-groups stack centre">
+        {offer.map((g) => (
+          <div class="offer-group stack centre">
+            <h3 class="label soft" data-reveal="fade">{g.label}</h3>
+            <ul>
+              {g.items.map((s) => (
+                <li>
+                  <a class="offer-link h3" href={`/services/${s.slug}`}>
+                    <span>{s.name}<Arrow /></span>
+                    <div class="offer-pic" style={`transform: rotate(${s.tilt}deg)`}>
+                      <Pic name={s.thumb} alt="" widths={[320, 480]} sizes="280px" />
+                    </div>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <a class="go" href={`/services#${g.id}`}>Explore {g.label}<Arrow /></a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="values dark">
+    <div class="values-pin">
+      {values.map((v, i) => <div class="cover" data-slide={i}><Pic name={v.image} alt="" /></div>)}
+      <div class="values-wheel"><div class="wheel"></div></div>
+      <div class="values-dots" aria-hidden="true">{values.map((_, i) => <i class={i === 0 ? 'on' : ''}></i>)}</div>
+      <div class="values-lines">{values.map((v, i) => <h2 class="h2" data-slide={i}>{v.line}</h2>)}</div>
+      <div class="wrap split values-side">
+        <p class="h4" data-reveal="fade">A reliable partner for your financial matters.</p>
+        <div class="values-notes">{values.map((v, i) => <p class="label" data-slide={i}>{v.note}</p>)}</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="layer">
+    <div class="band" aria-hidden="true"></div>
+    <div class="wrap who stack">
+      <div class="stack centre head-centre">
+        <p class="label soft" data-reveal="fade">Who we help</p>
+        <h2 class="h2" data-reveal="lines">We work with people who value <em class="block">accuracy, clarity and good advice.</em></h2>
+      </div>
+      <div>
+        <div class="who-list stack">
+          {who.map((w) => (
+            <div class="split who-card">
+              <div class="media"><Pic name={w.image} alt={w.alt} sizes="(max-width: 767px) 100vw, 50vw" /></div>
+              <div class="stack">
+                <h3 class="h3" data-reveal="fade">{w.title}</h3>
+                <p class="soft" data-reveal="fade">{w.text}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+        <div class="split who-cta dark">
+          <Pic name="texture" alt="" />
+          <div class="stack">
+            <p class="h3" data-reveal="lines">See how we support clients at every <em>stage of their plans.</em></p>
+            <a class="go" href="/who-we-help">See All Client Profiles<Arrow /></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="approach">
+    <div class="wrap approach-head"><h2 class="h2" data-reveal="lines">A clear, personal <em>approach</em></h2></div>
+    {steps.map((s, i) => (
+      <div class="step">
+        {i > 0 && <div class="band low" aria-hidden="true"></div>}
+        <div class="wrap split">
+          <div class="stack step-copy">
+            <div>
+              <p class="h3 step-num" data-reveal="fade">{s.n}</p>
+              <h3 class="h3" data-reveal="fade">{s.title}</h3>
+            </div>
+            <p data-reveal="dim">{s.text}</p>
+          </div>
+          <div class="media">
+            {s.video ? <LoopVideo name={s.video} /> : <Pic name={s.image!} alt={s.alt!} sizes="(max-width: 767px) 100vw, 50vw" />}
+            <div class="curtain"></div>
+          </div>
+        </div>
+      </div>
+    ))}
+  </section>
+
+  <Trust />
+
+  <section class="layer alt">
+    <div class="band" aria-hidden="true"></div>
+    <div class="wrap news stack">
+      <div class="split news-head">
+        <h2 class="h2" data-reveal="lines"><em>Insights &amp;</em><br />Guides</h2>
+        <p class="soft" data-reveal="fade">Plain explanations of the tax, finance and company questions our clients ask, so you can make confident decisions.</p>
+      </div>
+      <div class="split news-grid">
+        <InsightCard item={insights[0]} />
+        <div class="split small-pair">{insights.slice(1, 3).map((i) => <InsightCard item={i} small />)}</div>
+      </div>
+    </div>
+  </section>
+
+  <Cta line="Talk to our" serif="best financial expert" text="This could be the start of something special. Let’s work together." />
+</Base>

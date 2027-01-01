@@ -1,0 +1,61 @@
+---
+import Base from '../../layouts/Base.astro';
+import TopText from '../../components/TopText.astro';
+import Pic from '../../components/Pic.astro';
+import Arrow from '../../components/Arrow.astro';
+import Trust from '../../components/Trust.astro';
+import Cta from '../../components/Cta.astro';
+import { groups, servicesIn } from '../../data/services';
+---
+
+<Base
+  title="Tax, Finance & Company Services"
+  description="Tax returns, GST and BAS, compliance, project finance, assurance, corporate administration and company registration from Redac & Associates."
+>
+  <TopText text="Services for individuals, sole traders, partnerships, trusts and companies." />
+
+  <section class="layer">
+    <div class="wrap"><div class="lead-hero stack centre">
+      <h1 class="label" data-reveal="fade">Our services</h1>
+      <p class="h2" data-reveal="lines">We help you report accurately, stay compliant and fund what comes next, <em>at every stage of your business.</em></p>
+    </div></div>
+  </section>
+
+  <section class="wide" aria-hidden="true"><div class="wide-in"><Pic name="tax-corporate" alt="" class="" eager widths={[900, 1800]} sizes="120vw" /></div></section>
+
+  <section class="wrap">
+    <div class="clarity stack centre">
+      <h2 class="h1" data-reveal="lines"><em>Supporting your business with</em> clarity.</h2>
+      <div class="stack">
+        <p class="h3" data-reveal="fade"><span>Tax law and regulation never stand still.</span> We keep you up to date with the changes, and advise on the right steps to take.</p>
+        <p class="h3" data-reveal="fade">We focus on personal solutions that meet the specific needs of each client.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="layer dark">
+    {groups.map((g, i) => (
+      <section class="group" id={g.id}>
+        <div class={i === 0 ? 'glow' : 'glow band-full'} aria-hidden="true"></div>
+        <div class="wrap">
+          <div class="split group-head">
+            <h2 class="h2" data-reveal="words"><em>{g.serif}</em><br />{g.plain}</h2>
+            <p class="soft" data-reveal="fade">{g.text}</p>
+          </div>
+          <div class="tiles">
+            {servicesIn(g.id).map((s) => (
+              <a class="tile" href={`/services/${s.slug}`}>
+                <div class="tile-media"><Pic name={s.thumb} alt="" sizes="(max-width: 767px) 100vw, 50vw" widths={[480, 900, 1400]} /></div>
+                <h3 class="h3">{s.name}</h3>
+                <p>{s.short}</p>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    ))}
+  </div>
+
+  <Trust />
+  <Cta line="Not sure which service" serif="fits your needs?" text="Tell us about your situation and we will point you in the right direction." />
+</Base>

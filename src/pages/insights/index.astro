@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import TopText from '../../components/TopText.astro';
+import Pic from '../../components/Pic.astro';
+import InsightCard from '../../components/InsightCard.astro';
+import Cta from '../../components/Cta.astro';
+import { insights, categories } from '../../data/insights';
+---
+
+<Base title="Insights & Guides" description="Plain guides to GST and BAS, project finance, cash flow, SMSFs, company registration and liquidation in Australia, from Redac & Associates.">
+  <TopText text="Short, practical guides to tax, finance and running a company in Australia." />
+
+  <section class="layer alt news-hero">
+    <Pic name="newspaper" alt="" eager />
+    <div class="wrap split">
+      <h1 class="h1" data-reveal="lines"><em>Insights &amp;</em><br />Guides</h1>
+      <p data-reveal="fade">The questions we are asked most often, explained without the jargon.</p>
+    </div>
+  </section>
+
+  <section class="layer">
+    <div class="band" aria-hidden="true"></div>
+    <div class="wrap library stack">
+      <div class="stack filter">
+        <h2 class="label soft">Categories</h2>
+        <div>
+          <button type="button" value="" aria-pressed="true">All</button>
+          {categories.map((c) => <button type="button" value={c} aria-pressed="false">{c}</button>)}
+        </div>
+      </div>
+      <div class="library-grid">{insights.map((i) => <InsightCard item={i} filterable />)}</div>
+    </div>
+  </section>
+
+  <Cta line="Have a question" serif="of your own?" text="Our advisers are always ready to help. Get in touch." />
+</Base>

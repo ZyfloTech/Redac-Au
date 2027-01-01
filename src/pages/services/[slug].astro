@@ -1,0 +1,82 @@
+---
+import Base from '../../layouts/Base.astro';
+import TopText from '../../components/TopText.astro';
+import Pic from '../../components/Pic.astro';
+import Cta from '../../components/Cta.astro';
+import { services } from '../../data/services';
+import { site } from '../../data/site';
+
+export function getStaticPaths() {
+  return services.map((service) => ({ params: { slug: service.slug }, props: { service } }));
+}
+
+const { service: s } = Astro.props;
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: s.name,
+  description: s.short,
+  areaServed: 'Australia',
+  provider: { '@type': 'AccountingService', name: site.name, url: site.url },
+};
+---
+
+<Base title={s.name} description={s.short} schema={schema}>
+  <TopText text={s.topText} />
+  <div class="fixed-media"><Pic name={s.hero} alt="" eager /></div>
+
+  <section class="layer">
+    <div class="wrap split svc-hero">
+      <h1 class="h1" data-reveal="lines">{s.name}</h1>
+      <p class="h4" data-reveal="fade">{s.lead}</p>
+    </div>
+  </section>
+
+  <div class="window"></div>
+
+  <section class="layer">
+    <div class="band" aria-hidden="true"></div>
+    <div class="wrap svc-intro stack centre">
+      <h2 class="h1" data-reveal="lines">{s.introTitle}</h2>
+      <div class="stack centre">{s.intro.map((t) => <p class="h3" data-reveal="fade">{t}</p>)}</div>
+    </div>
+  </section>
+
+  <div class="layer dark">
+    {s.blocks.map((b) => (
+      <section class="svc-block">
+        <div class="wrap split">
+          <div class="stack block-copy">
+            <h2 class="h2" data-reveal="words">{b.title}</h2>
+            <div class="stack block-text">{b.text.map((t) => <p data-reveal="fade">{t}</p>)}</div>
+            {b.list && (
+              <div class="stack block-list">
+                <h3 class="label">{b.listLabel}</h3>
+                <ul class="h4 bullets">{b.list.map((l) => <li>{l}</li>)}</ul>
+              </div>
+            )}
+          </div>
+          <div class="media"><Pic name={b.image} alt={b.alt} sizes="(max-width: 991px) 100vw, 50vw" /></div>
+        </div>
+      </section>
+    ))}
+  </div>
+
+  <section class="layer">
+    <div class="band" aria-hidden="true"></div>
+    <div class="wrap split process">
+      <div><h2 class="h2" data-reveal="words">{s.processTitle}</h2></div>
+      <ol>{s.process.map((p, i) => <li><h3 class="h4">0{i + 1}<br />{p.title}</h3><p>{p.text}</p></li>)}</ol>
+    </div>
+  </section>
+
+  <section class="layer ribbed">
+    <Pic name="ribbed" alt="" quality={45} />
+    <div class="wrap split benefits">
+      <h2 class="label" data-reveal="fade">Who benefits from this service</h2>
+      <p class="h3" data-reveal="fade">{s.benefits}</p>
+    </div>
+  </section>
+
+  <Cta line="Looking for the right" serif="support?" text="Contact us to discuss how we can help with your situation." />
+</Base>

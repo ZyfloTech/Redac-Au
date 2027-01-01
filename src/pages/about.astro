@@ -1,0 +1,109 @@
+---
+import Base from '../layouts/Base.astro';
+import TopText from '../components/TopText.astro';
+import LoopVideo from '../components/LoopVideo.astro';
+import Pic from '../components/Pic.astro';
+import Stats from '../components/Stats.astro';
+import Cta from '../components/Cta.astro';
+import { team } from '../data/site';
+---
+
+<Base
+  title="About Our Accounting Firm"
+  description="Meet Redac & Associates, a professional practice in Derrimut, Victoria, with over 20 years of experience in tax, financial reporting, audit and law."
+>
+  <TopText text="A professional practice that values accuracy in every aspect of financial reporting." />
+  <div class="fixed-media"><LoopVideo name="tower" eager /></div>
+
+  <section class="layer ribbed">
+    <Pic name="ribbed" alt="" eager quality={45} />
+    <div class="wrap about-hero stack centre">
+      <div class="stack centre head-centre">
+        <p class="label" data-reveal="fade">About us</p>
+        <h1 class="h1" data-reveal="lines">Your Partner in <em class="block">Tax &amp; Accounting</em></h1>
+      </div>
+      <p class="soft" data-reveal="fade">We provide a wide range of professional services for individuals, sole traders, partnerships, trusts and companies.</p>
+    </div>
+  </section>
+
+  <div class="window"></div>
+
+  <section class="layer">
+    <div class="band" aria-hidden="true"></div>
+    <div class="wrap split about-who">
+      <h2 class="label" data-reveal="fade">Who we are</h2>
+      <div class="stack">
+        <p class="h4 soft" data-reveal="fade">Redac &amp; Associates is a professional practice firm. We value a high degree of knowledge and accuracy in all aspects of financial reporting for our clients.</p>
+        <p class="h3" data-reveal="lines">Our work covers tax advice, books and records, financial reports, assurance, project finance, business plans, and audits and reviews for not-for-profit organisations.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="layer dark belief">
+    <Pic name="boardroom" alt="" />
+    <div class="wrap">
+      <div class="split belief-in">
+        <div class="belief-mid">
+          <div class="wheel" aria-hidden="true"></div>
+          <p class="h3" data-reveal="words">Each client has different goals, so each deserves a personal solution.</p>
+        </div>
+        <h2 class="h2" data-reveal="lines">Our <em>Philosophy</em></h2>
+        <p class="belief-note" data-reveal="fade">We are committed to helping you reach your objectives in the most efficient and cost-effective manner.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="layer alt">
+    <div class="band" aria-hidden="true"></div>
+    <div class="wrap split numbers">
+      <p data-reveal="fade">Our team brings financial and legal expertise, both locally and globally.</p>
+      <div class="stack">
+        <div class="stack head-centre">
+          <p class="label" data-reveal="fade">Redac in numbers</p>
+          <h2 class="h2" data-reveal="lines">Experience <em class="block">&amp; Expertise</em></h2>
+        </div>
+        <Stats />
+        <p data-reveal="fade">We understand the unique needs of our clients, and strive to provide the highest quality service in a timely manner.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="layer">
+    <div class="band" aria-hidden="true"></div>
+    <div class="wrap people stack">
+      <div class="split people-head">
+        <h2 class="h2" data-reveal="lines">Meet our <em class="block">Team</em></h2>
+        <p data-reveal="fade">Recognised professionals, dedicated to helping clients reach their financial and business goals. Select a profile to read more.</p>
+      </div>
+      <div class="people-list">
+        {team.map((p, i) => (
+          <div class="person">
+            <button class="person-btn" type="button" data-sheet={`person-${i}`} aria-haspopup="dialog" data-reveal="fade">
+              <span class="portrait" aria-hidden="true"><i class="wheel" style={`rotate: ${i * 90}deg`}></i><b>{p.initials}</b></span>
+              <span class="person-cap"><strong>{p.name}</strong><span>{p.role}</span></span>
+            </button>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {team.map((p, i) => (
+    <dialog class="sheet" id={`person-${i}`} aria-labelledby={`person-${i}-name`}>
+      <div class="sheet-in">
+        <div class="portrait" aria-hidden="true"><i class="wheel" style={`rotate: ${i * 90}deg`}></i><b>{p.initials}</b></div>
+        <div class="sheet-copy">
+          <div class="stack head-centre">
+            <h3 class="h3" id={`person-${i}-name`}>{p.name}</h3>
+            <p class="soft">{p.role}</p>
+          </div>
+          <p class="soft">{p.bio}</p>
+          <a class="btn" href="/contact">Contact Us</a>
+        </div>
+        <button class="sheet-x" type="button" aria-label="Close profile"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true"><path d="m2 2 16 16M18 2 2 18"></path></svg></button>
+      </div>
+    </dialog>
+  ))}
+
+  <Cta line="Looking for a reliable" serif="financial partner?" text="Get in touch to learn how we can support you." />
+</Base>

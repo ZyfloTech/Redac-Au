@@ -1,0 +1,58 @@
+---
+import Base from '../../layouts/Base.astro';
+import Pic from '../../components/Pic.astro';
+import Arrow from '../../components/Arrow.astro';
+import InsightCard from '../../components/InsightCard.astro';
+import { insights } from '../../data/insights';
+import { services } from '../../data/services';
+import { site } from '../../data/site';
+
+export function getStaticPaths() {
+  return insights.map((item) => ({ params: { slug: item.slug }, props: { item } }));
+}
+
+const { item } = Astro.props;
+const service = services.find((s) => s.slug === item.service)!;
+const at = insights.indexOf(item);
+const more = [1, 2].map((n) => insights[(at + n) % insights.length]);
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: item.title,
+  description: item.lead,
+  author: { '@type': 'Organization', name: site.name },
+  publisher: { '@type': 'Organization', name: site.name },
+};
+---
+
+<Base title={item.title} description={item.lead} schema={schema}>
+  <article class="layer">
+    <div class="wrap split article">
+      <div class="stack article-side">
+        <p class="label soft">{item.category}</p>
+        <h1 class="h2" data-reveal="lines">{item.title}</h1>
+        <a class="go" href="/insights">All guides<Arrow /></a>
+      </div>
+      <div class="stack article-body">
+        <div class="media"><Pic name={item.image} alt={item.alt} eager sizes="(max-width: 767px) 100vw, 50vw" /><div class="curtain"></div></div>
+        <p class="h4" data-reveal="fade">{item.lead}</p>
+        {item.sections.map((s) => (
+          <section>
+            <h2 class="h4">{s.heading}</h2>
+            {s.text?.map((t) => <p>{t}</p>)}
+            {s.list && <ul class="bullets">{s.list.map((l) => <li>{l}</li>)}</ul>}
+          </section>
+        ))}
+        <p class="soft">This guide is general information. For advice on your own situation, please <a class="rise" href="/contact"><u>contact us</u></a>.</p>
+        <a class="go" href={`/services/${service.slug}`}>{service.name}<Arrow /></a>
+      </div>
+    </div>
+  </article>
+  <section class="layer alt more">
+    <div class="band" aria-hidden="true"></div>
+    <div class="wrap">
+      <h2 class="h2" data-reveal="lines"><em>More</em> guides</h2>
+      <div class="library-grid">{more.map((m) => <InsightCard item={m} />)}</div>
+    </div>
+  </section>
+</Base>
