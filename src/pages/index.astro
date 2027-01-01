@@ -3,9 +3,12 @@ import Base from '../layouts/Base.astro';
 import TopText from '../components/TopText.astro';
 import LoopVideo from '../components/LoopVideo.astro';
 import Pic from '../components/Pic.astro';
+import Notch from '../components/Notch.astro';
 import Arrow from '../components/Arrow.astro';
 import Trust from '../components/Trust.astro';
 import InsightCard from '../components/InsightCard.astro';
+import Why from '../components/Why.astro';
+import Visit from '../components/Visit.astro';
 import Cta from '../components/Cta.astro';
 import { groups, servicesIn } from '../data/services';
 import { insights } from '../data/insights';
@@ -16,16 +19,16 @@ const offer = groups.map((g) => ({ ...g, items: servicesIn(g.id).map((s) => ({ .
 
 const values = [
   { image: 'smsf', line: 'Over 20 Years of Experience', note: 'In taxation, financial reporting, auditing and corporate finance.' },
-  { image: 'business-plan', line: 'Accounting & Legal Expertise', note: 'Accountants and a practising solicitor on one team.' },
-  { image: 'airport', line: 'Local Knowledge, Global Reach', note: 'Support for Australian clients and businesses arriving from overseas.' },
-  { image: 'tall-tower', line: 'Personal, Practical & Timely Advice', note: 'Solutions shaped around the needs of each client.' },
+  { image: 'office', line: 'Accounting & Legal Expertise', note: 'Accountants and a practising solicitor on one team.' },
+  { image: 'melbourne', line: 'Based in Melbourne, Clients Worldwide', note: 'An Australian firm, open to clients from every country.' },
+  { image: 'facade', line: 'Personal, Practical & Timely Advice', note: 'Solutions shaped around the needs of each client.' },
 ];
 
 const who = [
   { image: 'tax-individual', alt: 'Woman working through documents at a desk', title: 'Individuals & Sole Traders', text: 'Income tax returns, ABN and GST help, and friendly advice at a time that suits you, including weekends and after hours.' },
   { image: 'workshop', alt: 'Three people talking beside workshop equipment', title: 'Companies & Corporate Groups', text: 'Bookkeeping, financial statements, tax planning and corporate administration that keep management running smoothly.' },
   { image: 'partnership-trust', alt: 'Two people shaking hands over a desk', title: 'Partnerships, Trusts & SMSFs', text: 'The right agreements, deeds and annual accounts to protect business and family assets.' },
-  { image: 'melbourne-bridge', alt: 'Melbourne skyline and Princes Bridge over the Yarra River', title: 'International Businesses in Australia', text: 'Company registration and ASIC support for overseas businesses opening an Australian office.' },
+  { image: 'melbourne-aerial', alt: 'Melbourne parkland and city skyline from the air', title: 'International Clients', text: 'Australian tax, company registration and ASIC support for people and businesses anywhere in the world.' },
 ];
 
 const steps = [
@@ -36,38 +39,31 @@ const steps = [
 ---
 
 <Base
-  title="Tax, Accounting & Business Advice in Melbourne"
-  description="Redac & Associates prepares financial reports, tax returns and BAS, and advises on project finance, company registration and compliance across Australia."
+  title="Accountants in Derrimut, Melbourne"
+  description="Melbourne accountants for tax returns, BAS, financial reports, project finance and company registration. Helping clients in Australia and worldwide."
   darkNav
 >
-  <TopText light text="Professional services for individuals, sole traders, partnerships, trusts and companies." />
+  <TopText light text="Based in Melbourne. Working with individuals, trusts and companies worldwide." />
 
   <section class="hero dark">
     <div class="hero-bg"><LoopVideo name="hero" eager /></div>
     <div class="hero-shade" aria-hidden="true"></div>
     <div class="wrap hero-main stack centre">
       <div class="stack centre hero-head">
-        <p class="label soft" data-hero="label">Tax consultants and business advisers</p>
+        <p class="label soft" data-hero="label">Accountants in Derrimut, Melbourne</p>
         <h1 class="h1" data-hero="title">Tax, Accounting &amp; Advisory<br /><em>for Growing Businesses</em></h1>
       </div>
       <a class="btn" href="/contact" data-hero="button">Book a Consultation</a>
     </div>
     <div class="hero-foot">
-      <div class="wrap split">
-        <div class="stack">
-          <p data-hero="note">More than 640 happy clients, and over 20 years of experience.</p>
-          <div class="hero-scroll" data-hero="scroll">
-            <span class="label">Scroll to explore</span>
-            <svg viewBox="0 0 12 16" fill="none" stroke="currentColor" aria-hidden="true"><path d="M6 1v13.500M1 9.500l5 5 5-5"></path></svg>
-          </div>
-        </div>
-      </div>
+      <div class="wrap split"><p data-hero="note">More than 640 happy clients, and over 20 years of experience.</p></div>
     </div>
+    <Notch href="#services" label="Go to our services" to="down" />
   </section>
 
   <section class="layer">
     <div class="band" aria-hidden="true"></div>
-    <div class="wrap offer stack centre">
+    <div class="wrap offer stack centre" id="services">
       <div class="offer-head stack centre">
         <h2 class="h2" data-reveal="words">Our <em>Services</em></h2>
         <p class="soft" data-reveal="fade">Everything you need to report accurately, stay compliant and plan ahead.</p>
@@ -160,6 +156,8 @@ const steps = [
     ))}
   </section>
 
+  <Why />
+
   <Trust />
 
   <section class="layer alt">
@@ -176,5 +174,7 @@ const steps = [
     </div>
   </section>
 
-  <Cta line="Talk to our" serif="best financial expert" text="This could be the start of something special. Let’s work together." />
+  <Visit />
+
+  <Cta line="Talk to our" tone="best financial expert" text="This could be the start of something special. Let’s work together." />
 </Base>

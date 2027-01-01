@@ -9,8 +9,8 @@ import { groups, servicesIn } from '../../data/services';
 ---
 
 <Base
-  title="Tax, Finance & Company Services"
-  description="Tax returns, GST and BAS, compliance, project finance, assurance, corporate administration and company registration from Redac & Associates."
+  title="Tax, Accounting & Company Services"
+  description="Compare our services in Melbourne: tax returns, GST and BAS, compliance, project finance, assurance, company registration and administration."
 >
   <TopText text="Services for individuals, sole traders, partnerships, trusts and companies." />
 
@@ -21,7 +21,7 @@ import { groups, servicesIn } from '../../data/services';
     </div></div>
   </section>
 
-  <section class="wide" aria-hidden="true"><div class="wide-in"><Pic name="tax-corporate" alt="" class="" eager widths={[900, 1800]} sizes="120vw" /></div></section>
+  <section class="wide" aria-hidden="true"><div class="wide-in"><Pic name="advisers" alt="" class="" eager widths={[900, 1800, 2560]} sizes="120vw" /></div></section>
 
   <section class="wrap">
     <div class="clarity stack centre">
@@ -39,7 +39,7 @@ import { groups, servicesIn } from '../../data/services';
         <div class={i === 0 ? 'glow' : 'glow band-full'} aria-hidden="true"></div>
         <div class="wrap">
           <div class="split group-head">
-            <h2 class="h2" data-reveal="words"><em>{g.serif}</em><br />{g.plain}</h2>
+            <h2 class="h2" data-reveal="words"><em>{g.tone}</em><br />{g.plain}</h2>
             <p class="soft" data-reveal="fade">{g.text}</p>
           </div>
           <div class="tiles">
@@ -57,5 +57,5 @@ import { groups, servicesIn } from '../../data/services';
   </div>
 
   <Trust />
-  <Cta line="Not sure which service" serif="fits your needs?" text="Tell us about your situation and we will point you in the right direction." />
+  <Cta line="Not sure which service" tone="fits your needs?" text="Tell us about your situation and we will point you in the right direction." />
 </Base>

@@ -1,0 +1,15 @@
+---
+import Arrow from './Arrow.astro';
+
+interface Props {
+  href: string;
+  label: string;
+  to: 'up' | 'down';
+}
+const { href, label, to } = Astro.props;
+---
+
+<a class="notch" href={href} aria-label={label}>
+  <svg viewBox="0 0 192 44" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 44C44 44 58 0 96 0s52 44 96 44z"></path></svg>
+  <span class:list={['arrow-turn', to]}><Arrow /></span>
+</a>

@@ -1,17 +1,18 @@
 ---
 interface Props {
   line: string;
-  serif: string;
+  tone: string;
   text: string;
 }
-const { line, serif, text } = Astro.props;
+const { line, tone, text } = Astro.props;
 ---
 
 <section class="cta dark">
+  <canvas aria-hidden="true"></canvas>
   <div class="wheel l" aria-hidden="true"></div>
   <div class="wheel r" aria-hidden="true"></div>
   <div class="wrap stack centre">
-    <h2 class="h2" data-reveal="lines">{line} <em class="block">{serif}</em></h2>
+    <h2 class="h2" data-reveal="lines">{line} <em class="block">{tone}</em></h2>
     <p class="soft" data-reveal="fade">{text}</p>
     <a class="btn" href="/contact">Contact Us</a>
   </div>

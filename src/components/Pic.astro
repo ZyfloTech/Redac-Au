@@ -12,7 +12,8 @@ interface Props {
   quality?: number;
 }
 
-const { name, alt, sizes = '100vw', widths = [480, 900, 1400, 1800], class: cls = 'cover', eager = false, quality = 62 } = Astro.props;
+const { name, alt, sizes = '100vw', class: cls = 'cover', eager = false, quality = 62 } = Astro.props;
+const widths = Astro.props.widths ?? (eager ? [640, 1080, 1600, 2400] : [480, 900, 1400, 1800]);
 const files = import.meta.glob<{ default: ImageMetadata }>('../assets/img/*.jpg', { eager: true });
 const file = files[`../assets/img/${name}.jpg`];
 if (!file) throw new Error(`Missing image: ${name}`);

@@ -2,8 +2,13 @@
 import Base from '../../layouts/Base.astro';
 import TopText from '../../components/TopText.astro';
 import Pic from '../../components/Pic.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import Faq from '../../components/Faq.astro';
+import Arrow from '../../components/Arrow.astro';
 import Cta from '../../components/Cta.astro';
 import { services } from '../../data/services';
+import { serviceSeo } from '../../data/service-seo';
+import { insights } from '../../data/insights';
 import { site } from '../../data/site';
 
 export function getStaticPaths() {
@@ -11,23 +16,35 @@ export function getStaticPaths() {
 }
 
 const { service: s } = Astro.props;
+const seo = serviceSeo[s.slug];
+const guides = insights.filter((i) => i.service === s.slug);
+const siblings = services.filter((o) => o.group === s.group && o.slug !== s.slug);
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Services', href: '/services' },
+  { name: s.name, href: `/services/${s.slug}` },
+];
 const schema = {
-  '@context': 'https://schema.org',
   '@type': 'Service',
   name: s.name,
-  description: s.short,
-  areaServed: 'Australia',
-  provider: { '@type': 'AccountingService', name: site.name, url: site.url },
+  serviceType: s.name,
+  url: `${site.url}/services/${s.slug}`,
+  description: seo.description,
+  areaServed: [
+    { '@type': 'Country', name: 'Australia' },
+    { '@type': 'Place', name: 'Worldwide' },
+  ],
+  provider: { '@id': `${site.url}/#business` },
 };
 ---
 
-<Base title={s.name} description={s.short} schema={schema}>
+<Base title={seo.title} description={seo.description} crumbs={crumbs} schema={schema}>
   <TopText text={s.topText} />
   <div class="fixed-media"><Pic name={s.hero} alt="" eager /></div>
 
   <section class="layer">
     <div class="wrap split svc-hero">
-      <h1 class="h1" data-reveal="lines">{s.name}</h1>
+      <div><Crumbs items={crumbs} /><h1 class="h1" data-reveal="lines">{s.name}</h1></div>
       <p class="h4" data-reveal="fade">{s.lead}</p>
     </div>
   </section>
@@ -70,13 +87,22 @@ const schema = {
     </div>
   </section>
 
+  <Faq title="Common Questions" intro="Short answers to what clients ask us most about this service." items={seo.faqs} />
+
   <section class="layer ribbed">
     <Pic name="ribbed" alt="" quality={45} />
     <div class="wrap split benefits">
       <h2 class="label" data-reveal="fade">Who benefits from this service</h2>
-      <p class="h3" data-reveal="fade">{s.benefits}</p>
+      <div>
+        <p class="h3" data-reveal="fade">{s.benefits}</p>
+        <div class="stack related">
+          <h3 class="label">Related</h3>
+          {guides.map((g) => <a class="go" href={`/insights/${g.slug}`}>Guide: {g.title}<Arrow /></a>)}
+          {siblings.map((o) => <a class="go" href={`/services/${o.slug}`}>{o.name}<Arrow /></a>)}
+        </div>
+      </div>
     </div>
   </section>
 
-  <Cta line="Looking for the right" serif="support?" text="Contact us to discuss how we can help with your situation." />
+  <Cta line="Looking for the right" tone="support?" text="Contact us to discuss how we can help with your situation." />
 </Base>

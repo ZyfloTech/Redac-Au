@@ -94,20 +94,17 @@ function reveals() {
     const kind = el.dataset.reveal;
     el.classList.add('ready');
     if (kind === 'words' || kind === 'lines') {
-      // autoSplit re-runs on resize and when fonts land, so lines always match the layout
-      SplitText.create(el, {
-        type: kind,
-        autoSplit: kind === 'lines',
-        onSplit: (s) =>
-          gsap.from(kind === 'words' ? s.words : s.lines, {
-            opacity: 0,
-            y: 10,
-            duration: 0.6,
-            delay: 0.1,
-            stagger: kind === 'words' ? 0.04 : 0.1,
-            ease: glide,
-            scrollTrigger: trigger(el),
-          }),
+      // Letters rise one after another. Words stay whole, so lines never break in the middle of one.
+      const split = SplitText.create(el, { type: 'words,chars' });
+      gsap.from(split.chars, {
+        opacity: 0,
+        yPercent: 45,
+        duration: 0.5,
+        delay: 0.1,
+        stagger: { amount: Math.min(0.9, split.chars.length * 0.016) },
+        ease: 'power2.out',
+        scrollTrigger: trigger(el),
+        onComplete: () => split.revert(),
       });
     } else if (kind === 'dim') {
       gsap.from(el, { opacity: 0.5, duration: 0.5, delay: 0.1, ease: glide, scrollTrigger: trigger(el) });
@@ -191,7 +188,6 @@ function hero() {
     .timeline({ defaults: { duration: 0.4, ease: glide } })
     .fromTo('.hero-shade', { scaleY: 1 }, { scaleY: 0, duration: 0.7, ease: wipe }, 0.2)
     .from('[data-hero="note"]', { opacity: 0, y: 5 }, 0.4)
-    .from('[data-hero="scroll"]', { opacity: 0, y: 5 }, 0.5)
     .from('[data-hero="label"]', { opacity: 0, y: 5 }, 0.7)
     .from(split.lines, { opacity: 0, yPercent: 40, duration: 0.7, stagger: 0.1 }, 0.7)
     .from('[data-hero="button"]', { opacity: 0 }, 1.2)
@@ -383,7 +379,50 @@ function videos() {
   });
 }
 
+/* A soft light follows the pointer across a card */
+function glow() {
+  if (!desktop) return;
+  all('[data-glow]').forEach((el) =>
+    el.addEventListener('pointermove', (e) => {
+      const r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', `${e.clientX - r.left}px`);
+      el.style.setProperty('--my', `${e.clientY - r.top}px`);
+    }),
+  );
+}
+
+/* Figures count up once. The real number is always in the HTML. */
+function counters() {
+  all('[data-count]').forEach((el) => {
+    const end = Number(el.dataset.count);
+    const n = { v: 0 };
+    gsap.to(n, {
+      v: end,
+      duration: 1.6,
+      ease: 'power2.out',
+      onUpdate: () => void (el.textContent = String(Math.round(n.v))),
+      scrollTrigger: { trigger: el, start: 'top 88%', once: true },
+    });
+  });
+}
+
+/* The blue silk behind the call to action loads only when it is close */
+function silk() {
+  const canvas = one<HTMLCanvasElement>('.cta canvas');
+  if (!canvas) return;
+  const io = new IntersectionObserver(
+    ([e]) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      import('./silk').then((m) => m.start(canvas));
+    },
+    { rootMargin: '300px' },
+  );
+  io.observe(canvas);
+}
+
 menu();
+glow();
 values();
 sliders();
 faqs();
@@ -394,10 +433,12 @@ hovers();
 
 if (!reduced) {
   // Line splitting needs final font metrics, but never wait on a slow font
-  Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1200))]).then(() => {
+  Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 700))]).then(() => {
     scrubbed();
     hero();
     reveals();
+    counters();
+    silk();
     ScrollTrigger.refresh();
   });
 }

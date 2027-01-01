@@ -38,20 +38,20 @@ const [years, clients, industries] = stats;
       </div>
       <div class="trust-grid">
         {logos.map((l) => (
-          <div class="trust-cell">
+          <div class="trust-cell" data-glow>
             <div class="trust-fill" aria-hidden="true"><i></i><i></i></div>
             <Pic name={l.image} alt="" class="" widths={[300]} sizes="120px" quality={90} />
             <p class="label soft">{l.label}</p>
           </div>
         ))}
-        <div class="trust-cell">
+        <div class="trust-cell" data-glow>
           <div class="trust-fill" aria-hidden="true"><i></i><i></i></div>
-          <strong>{years.value}</strong>
+          <strong data-count={years.value}>{years.value}</strong>
           <p class="label soft">{years.label}</p>
         </div>
-        <div class="trust-cell">
+        <div class="trust-cell" data-glow>
           <div class="trust-fill" aria-hidden="true"><i></i><i></i></div>
-          <strong>{clients.value}</strong>
+          <strong data-count={clients.value}>{clients.value}</strong>
           <p class="label soft">{clients.label}</p>
         </div>
         <div class="slider" role="group" aria-roledescription="carousel" aria-label="What we do for clients">
@@ -72,9 +72,9 @@ const [years, clients, industries] = stats;
             {promises.map((p) => <button type="button" aria-label={p.title}></button>)}
           </div>
         </div>
-        <div class="trust-cell">
+        <div class="trust-cell" data-glow>
           <div class="trust-fill" aria-hidden="true"><i></i><i></i></div>
-          <strong>{industries.value}</strong>
+          <strong data-count={industries.value}>{industries.value}</strong>
           <p class="label soft">{industries.label}</p>
         </div>
       </div>
