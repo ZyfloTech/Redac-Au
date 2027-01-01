@@ -1,0 +1,15 @@
+---
+interface Props {
+  name: string;
+  eager?: boolean;
+}
+const { name, eager = false } = Astro.props;
+---
+
+<video class="cover" data-loop muted loop playsinline preload={eager ? 'auto' : 'none'} poster={`/video/${name}.jpg`} aria-hidden="true" tabindex="-1">
+  <source src={`/video/${name}.mp4`} type="video/mp4" />
+</video>
+<button class="pause" type="button" aria-pressed="false" aria-label="Pause background video">
+  <svg class="hold" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M2 1h3.5v12H2zM8.500 1H12v12H8.500z"></path></svg>
+  <svg class="play" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M3 1l10 6-10 6z"></path></svg>
+</button>

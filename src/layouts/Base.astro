@@ -1,0 +1,84 @@
+---
+import '@fontsource-variable/geist/wght.css';
+import '@fontsource-variable/inter/wght.css';
+import '@fontsource/instrument-serif/400-italic.css';
+import '../styles/global.css';
+import { site } from '../data/site';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  darkNav?: boolean;
+  noindex?: boolean;
+  schema?: Record<string, unknown>;
+}
+
+const { title, description, darkNav = false, noindex = false, schema } = Astro.props;
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/^\/index$/, '/');
+const canonical = new URL(path, site.url).href;
+const fullTitle = `${title} | ${site.name}`;
+const business = {
+  '@context': 'https://schema.org',
+  '@type': 'AccountingService',
+  name: site.name,
+  url: site.url,
+  email: site.email,
+  telephone: '+61 3 8372 4008',
+  image: `${site.url}/og.jpg`,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: '10 Castro Way',
+    addressLocality: 'Derrimut',
+    addressRegion: 'VIC',
+    postalCode: '3030',
+    addressCountry: 'AU',
+  },
+};
+const ga = import.meta.env.PUBLIC_GA_ID;
+---
+
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={`${site.url}/og.jpg`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content={darkNav ? '#071210' : '#f2f3f3'} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <script is:inline>
+      // Hide reveal text only while the motion script is on its way; show it regardless if that fails
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('motion');
+        addEventListener('load', () => setTimeout(() => {
+          if (!document.querySelector('.ready')) document.documentElement.classList.remove('motion');
+        }, 3000));
+      }
+    </script>
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(schema ? [business, schema] : business)} />
+    {ga && <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${ga}`} />}
+    {ga && <script is:inline define:vars={{ ga }}>window.dataLayer = window.dataLayer || []; function gtag() { dataLayer.push(arguments); } gtag('js', new Date()); gtag('config', ga);</script>}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="page">
+      <Header dark={darkNav} />
+      <main id="main"><slot /></main>
+      <Footer />
+    </div>
+    <script>
+      import '../scripts/motion';
+    </script>
+  </body>
+</html>

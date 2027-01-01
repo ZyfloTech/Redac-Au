@@ -1,0 +1,33 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  name: string;
+  alt: string;
+  sizes?: string;
+  widths?: number[];
+  class?: string;
+  eager?: boolean;
+  quality?: number;
+}
+
+const { name, alt, sizes = '100vw', widths = [480, 900, 1400, 1800], class: cls = 'cover', eager = false, quality = 62 } = Astro.props;
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/img/*.jpg', { eager: true });
+const file = files[`../assets/img/${name}.jpg`];
+if (!file) throw new Error(`Missing image: ${name}`);
+const src = file.default;
+const fit = widths.filter((w) => w < src.width);
+---
+
+<Image
+  src={src}
+  alt={alt}
+  class={cls}
+  widths={[...fit, Math.min(src.width, Math.max(...widths))]}
+  sizes={sizes}
+  format="webp"
+  quality={quality}
+  loading={eager ? 'eager' : 'lazy'}
+  fetchpriority={eager ? 'high' : undefined}
+/>

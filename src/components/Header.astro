@@ -1,0 +1,41 @@
+---
+import { nav, site } from '../data/site';
+import Logo from './Logo.astro';
+
+const { dark = false } = Astro.props;
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/(.)\/$/, '$1').replace(/^\/index$/, '/');
+const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+
+<header class:list={['nav', { 'on-dark': dark }]}>
+  <div class="nav-bg"></div>
+  <div class="nav-in">
+    <div class="nav-top">
+      <a class="nav-logo" href="/" aria-label={`${site.name}, home`}><Logo /></a>
+      <div class="nav-right">
+        <p class="nav-address">{site.address.join(', ')}</p>
+        <div class="nav-btn-wrap">
+          <div class="nav-btn-bg"></div>
+          <button class="nav-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+            <span class="nav-lines"><i></i><i></i><i></i></span>
+            <span class="nav-close"><i></i><i></i></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="nav-menu" id="menu">
+      <div class="nav-content">
+        <nav class="nav-links" aria-label="Main">
+          {nav.map((n) => <a class="nav-link rise h3" href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</a>)}
+        </nav>
+        <div class="nav-info">
+          <div>
+            <a class="rise" href={`mailto:${site.email}`}>{site.email}</a>
+            <a class="rise" href={site.phoneHref}>{site.phone}</a>
+          </div>
+          <div><a class="rise" href={site.map} target="_blank" rel="noopener">Get directions</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>

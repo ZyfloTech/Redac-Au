@@ -1,0 +1,50 @@
+---
+import { nav, site } from '../data/site';
+import { services } from '../data/services';
+import Logo from './Logo.astro';
+---
+
+<footer class="foot layer alt">
+  <div class="band" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="split foot-top">
+      <div class="stack foot-brand">
+        <div>
+          <a class="foot-logo" href="/" aria-label={`${site.name}, home`}><Logo /></a>
+          <p>Tax, accounting and business advice for individuals, sole traders, partnerships, trusts and companies.</p>
+        </div>
+        <form class="foot-form" action="/contact" method="get">
+          <label class="h4" for="foot-email">Ask us a question</label>
+          <div>
+            <input class="input" id="foot-email" name="email" type="email" autocomplete="email" placeholder="you@company.com.au" required />
+            <button class="btn" type="submit">Get Started</button>
+          </div>
+        </form>
+      </div>
+      <div class="foot-menus">
+        <div class="stack foot-menu">
+          <h2 class="label soft">Company</h2>
+          <ul>{nav.slice(1).map((n) => <li><a class="h3 rise" href={n.href}>{n.label}</a></li>)}</ul>
+        </div>
+        <div class="stack foot-menu">
+          <h2 class="label soft">Our services</h2>
+          <ul>{services.map((s) => <li><a class="h4 rise" href={`/services/${s.slug}`}>{s.name}</a></li>)}</ul>
+        </div>
+        <div class="stack foot-menu">
+          <h2 class="label soft">Contact</h2>
+          <a class="rise" href={`mailto:${site.email}`}>{site.email}</a>
+          <a class="rise" href={site.phoneHref}>{site.phone}</a>
+        </div>
+        <div class="stack foot-menu">
+          <h2 class="label soft">Address</h2>
+          <p>{site.address.map((l) => <>{l}<br /></>)}</p>
+          <a class="rise" href={site.map} target="_blank" rel="noopener">Get directions</a>
+        </div>
+      </div>
+    </div>
+    <div class="split foot-bottom">
+      <p>© {new Date().getFullYear()} {site.name}. All rights reserved.</p>
+      <p>{site.scheme}</p>
+    </div>
+  </div>
+</footer>

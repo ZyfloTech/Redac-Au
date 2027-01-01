@@ -1,0 +1,83 @@
+---
+import { stats } from '../data/site';
+import Pic from './Pic.astro';
+import Arrow from './Arrow.astro';
+
+const promises = [
+  {
+    title: 'Business advice',
+    text: 'We show you where to focus to get back your time, make more profit and scale, turning a job into an asset.',
+    note: 'Helping your business meet its financial objectives effectively and efficiently.',
+  },
+  {
+    title: 'Tax advice',
+    text: 'We guide you to the tax concessions, rebates and incentives you may be missing out on.',
+    note: 'Up to date with federal and state taxation legislation.',
+  },
+  {
+    title: 'Financial advice',
+    text: 'We build strategic wealth management plans for retirement that suit you and your business.',
+    note: 'Focused on strong returns and an exceptional client experience.',
+  },
+];
+const logos = [
+  { image: 'ipa', label: 'Institute of Public Accountants' },
+  { image: 'mipa', label: 'IPA Member' },
+  { image: 'quickbooks', label: 'QuickBooks Certified User' },
+];
+const [years, clients, industries] = stats;
+---
+
+<section class="trust-sec layer">
+  <div class="band" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="trust stack centre">
+      <div class="stack centre head-centre">
+        <p class="label soft" data-reveal="fade">Long-term relationships</p>
+        <h2 class="h2" data-reveal="lines">Built on <em class="block">accuracy &amp; trust.</em></h2>
+      </div>
+      <div class="trust-grid">
+        {logos.map((l) => (
+          <div class="trust-cell">
+            <div class="trust-fill" aria-hidden="true"><i></i><i></i></div>
+            <Pic name={l.image} alt="" class="" widths={[300]} sizes="120px" quality={90} />
+            <p class="label soft">{l.label}</p>
+          </div>
+        ))}
+        <div class="trust-cell">
+          <div class="trust-fill" aria-hidden="true"><i></i><i></i></div>
+          <strong>{years.value}</strong>
+          <p class="label soft">{years.label}</p>
+        </div>
+        <div class="trust-cell">
+          <div class="trust-fill" aria-hidden="true"><i></i><i></i></div>
+          <strong>{clients.value}</strong>
+          <p class="label soft">{clients.label}</p>
+        </div>
+        <div class="slider" role="group" aria-roledescription="carousel" aria-label="What we do for clients">
+          <div class="slider-view">
+            <div class="slider-track">
+              {promises.map((p, n) => (
+                <div class="slide stack centre" role="group" aria-roledescription="slide" aria-label={`${n + 1} of ${promises.length}`}>
+                  <h3 class="label">{p.title}</h3>
+                  <p class="h4">{p.text}</p>
+                  <p class="soft">{p.note}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+          <button class="slider-arrow prev" type="button" aria-label="Previous"><Arrow /></button>
+          <button class="slider-arrow next" type="button" aria-label="Next"><Arrow /></button>
+          <div class="slider-dots">
+            {promises.map((p) => <button type="button" aria-label={p.title}></button>)}
+          </div>
+        </div>
+        <div class="trust-cell">
+          <div class="trust-fill" aria-hidden="true"><i></i><i></i></div>
+          <strong>{industries.value}</strong>
+          <p class="label soft">{industries.label}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
