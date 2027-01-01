@@ -7,15 +7,15 @@ import Pic from './Pic.astro';
 
 const loop = [
   { text: 'Let’s talk', image: 'melbourne' },
-  { text: 'Contact us', image: 'office' },
+  { text: 'Book a consultation', image: 'office' },
   { text: 'Let’s talk', image: 'desk' },
-  { text: 'Contact us', image: 'melbourne-bridge' },
+  { text: 'Book a consultation', image: 'melbourne-bridge' },
 ];
 ---
 
 <footer class="foot">
   <Notch href="#top" label="Back to top" to="up" />
-  <a class="ticker" href="/contact" aria-label="Let’s talk. Contact us">
+  <a class="ticker" href="/contact" aria-label="Let’s talk. Book a consultation">
     <span class="ticker-run" aria-hidden="true">
       {[...loop, ...loop, ...loop, ...loop].map((l) => <span>{l.text}<Pic name={l.image} alt="" class="" widths={[200]} sizes="90px" /></span>)}
     </span>

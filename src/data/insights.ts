@@ -155,7 +155,7 @@ export const insights: Insight[] = [
       'What you need to register a company in Australia, from director IDs and a registered office to your ACN, and the duties that follow.',
     lead: 'Registration turns an idea into a separate legal entity. This is what the process involves, and what comes after it.',
     image: 'asic',
-    alt: 'Man reading a bound report',
+    alt: 'Woman working through a stack of company files',
     service: 'company-registration',
     sections: [
       {
@@ -220,8 +220,8 @@ export const insights: Insight[] = [
     description:
       'The difference between a cash flow forecast and a budget, how to build each one, and how they help you find a shortfall before it hurts.',
     lead: 'One estimates what will happen to your cash. The other decides what you will do with it.',
-    image: 'whiteboard',
-    alt: 'Two colleagues discussing a chart on a whiteboard',
+    image: 'paperwork',
+    alt: 'Person working through figures with a laptop and calculator',
     service: 'project-finance',
     sections: [
       {

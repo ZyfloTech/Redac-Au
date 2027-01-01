@@ -53,4 +53,29 @@ Links to the previous site's `.htm` pages redirect to their new pages through `v
 
 ## Media credits
 
-Photos and videos come from Unsplash and Pexels under their free licences. The home page hero is [Melbourne Docklands](https://www.pexels.com/video/a-time-lapse-video-from-day-to-night-time-5744495/) by Pat Whelen on Pexels, and `meeting` is [Pexels video 6774633](https://www.pexels.com/video/6774633/). `team`, `independent` and `tower` are Pexels clips that came with the Bridgeway template, as its [licence page](https://bridgeway-12746b.webflow.io/licenses) states. `facade`, `advisers`, `desk`, `office` and `bridge` were generated with Higgsfield, and the people in `advisers` are not real staff. The world map uses Natural Earth data (public domain). Instrument Sans is used under the SIL Open Font License.
+Every photo and video was taken straight from its source page on Pexels (free for commercial use, no credit needed, see the [Pexels licence](https://www.pexels.com/license/)) or made for this site. Nothing comes from a website template. To open a source, add its number to `https://www.pexels.com/photo/` or `https://www.pexels.com/video/`.
+
+| Videos (`public/video`) | Pexels number |
+| --- | --- |
+| `hero` (Melbourne Docklands, by Pat Whelen) | 5744495 |
+| `skyline` (Melbourne from a city park, two building signs removed) | 20260837 |
+| `meeting` | 6774633 |
+| `desk` | 5717284 |
+| `signing` | 6952022 |
+
+| Photos (`src/assets/img`) | Pexels number |
+| --- | --- |
+| `tax-individual` / `tax-corporate` / `smsf` | 8297040 / 3184338 / 8441811 |
+| `partnership-trust` / `financial-planning` / `bas` | 3760069 / 8927463 / 7681091 |
+| `business-plan` / `tax-compliance` / `forensic` | 7876708 / 7821702 / 6801648 |
+| `assurance` / `advisory` / `corporate-finance` | 3183197 / 3184360 / 7567443 |
+| `corporate-admin` / `company-registration` / `asic` | 5668858 / 3760067 / 7654448 |
+| `handshake` / `paperwork` / `warehouse` | 3184465 / 7654585 / 13804488 |
+| `skyscraper` / `tall-tower` | 443383 / 936722 |
+| `melbourne` / `melbourne-bridge` / `melbourne-aerial` | 18163161 / 8436835 / 2097616 |
+
+- `facade`, `advisers`, `desk`, `office` and `bridge` were generated with Higgsfield. The people in `advisers` are not real staff.
+- `ribbed` and `texture` were drawn with code for this site.
+- `ipa`, `mipa` and `quickbooks` are trade marks of their owners. Keep them only while the firm holds the membership or certification.
+- The people in stock photos and videos are models. Do not present them as Redac staff or clients.
+- The world map uses Natural Earth data (public domain). Instrument Sans is used under the SIL Open Font License.

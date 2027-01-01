@@ -59,7 +59,7 @@ export const services: Service[] = [
     short:
       'Financial reports and tax returns are essential for all companies, trusts, sole traders and partnerships. We prepare both, and keep you compliant.',
     thumb: 'tax-individual',
-    thumbAlt: 'Accountant working through paperwork at her desk',
+    thumbAlt: 'Woman working through figures at her desk',
     hero: 'facade',
     topText: 'Financial reports and tax returns for companies, trusts, sole traders and partnerships.',
     lead: 'Accurate, up-to-date reports and returns, prepared by people who know which deductions apply to you.',
@@ -72,7 +72,7 @@ export const services: Service[] = [
       {
         title: 'Individuals & Sole Traders',
         image: 'tax-individual',
-        alt: 'Woman reviewing documents beside a laptop',
+        alt: 'Woman using a calculator and laptop beside a window',
         text: [
           'We manage and advise on personal income tax returns for clients from many professional backgrounds, with the knowledge to maximise your deductions and refund. Appointments run at weekends or after hours if that suits you better.',
           'For sole traders, we help with your Australian Business Number (ABN) and GST. You report business income under your own Tax File Number and pay tax on combined personal and business income through Pay As You Go (PAYG) instalments. You are also personally responsible for the business’s taxes, debts and liabilities, so it pays to get the structure right.',
@@ -139,7 +139,7 @@ export const services: Service[] = [
       {
         title: 'Financial Planning',
         image: 'financial-planning',
-        alt: 'Man reading a book about financial planning',
+        alt: 'Woman writing notes at a desk with a laptop',
         text: [
           'We work with you to set goals, then build a strategic and comprehensive plan to reach them.',
           'You will understand your finance and insurance better, and gain access to industry professionals experienced in each area.',
@@ -325,8 +325,8 @@ export const services: Service[] = [
       },
       {
         title: 'Cash Flow Forecasts & Budgets',
-        image: 'whiteboard',
-        alt: 'Two colleagues discussing a graph on a flip chart',
+        image: 'paperwork',
+        alt: 'Person working through figures with a laptop and calculator',
         text: [
           'A forecast estimates the money coming in and going out over a period. A budget plans how that money will be spent.',
           'Together they show how the business will generate and use cash, so you can fix a shortfall before it becomes serious.',
@@ -530,7 +530,7 @@ export const services: Service[] = [
       {
         title: 'ASIC Services',
         image: 'asic',
-        alt: 'Man in a jacket reading through a report',
+        alt: 'Woman working through a stack of company files',
         text: [
           'We streamline your dealings with the Australian Securities and Investments Commission, and help you avoid costly mistakes.',
           'You can be sure that your business is properly registered and compliant, now and as your obligations change.',
