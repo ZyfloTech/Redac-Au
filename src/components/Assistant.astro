@@ -1,0 +1,33 @@
+---
+const starters = ['When do I need to register for GST?', 'Can you help if I live overseas?', 'How do I set up a company?'];
+---
+
+<div class="chat" id="chat">
+  <section class="chat-panel" id="chat-panel" role="dialog" aria-labelledby="chat-title" hidden>
+    <header class="chat-head">
+      <div>
+        <h2 class="h4" id="chat-title">Redac assistant</h2>
+        <p>Automated answers about our services</p>
+      </div>
+      <button class="chat-x" type="button" aria-label="Close chat"><svg viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m2 2 12 12M14 2 2 14"></path></svg></button>
+    </header>
+    <div class="chat-log" role="log" aria-live="polite" tabindex="0" aria-label="Conversation">
+      <p class="chat-msg bot">Hello. Ask me about tax, GST, companies or how Redac can help, wherever you are in the world.</p>
+      <div class="chat-starters">{starters.map((s) => <button type="button">{s}</button>)}</div>
+    </div>
+    <form class="chat-form">
+      <label class="sr" for="chat-input">Your question</label>
+      <input class="input" id="chat-input" maxlength="800" autocomplete="off" placeholder="Type your question" required />
+      <button class="btn" type="submit">Send</button>
+    </form>
+    <p class="chat-note">General information only, and it can be wrong. Please don’t share your Tax File Number or bank details. Messages may be processed by an AI provider.</p>
+  </section>
+  <button class="chat-open" type="button" aria-expanded="false" aria-controls="chat-panel">
+    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M3 3.500h14v10H9.500L5.500 17v-3.500H3z"></path></svg>
+    <span>Ask Redac</span>
+  </button>
+</div>
+
+<script>
+  import '../scripts/assistant';
+</script>
