@@ -1,0 +1,16 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/about-us.htm", "destination": "/about", "permanent": true },
+    { "source": "/contact-us.htm", "destination": "/contact", "permanent": true },
+    { "source": "/sitemap.htm", "destination": "/", "permanent": true },
+    { "source": "/preparation-financial-report.htm", "destination": "/services/financial-reports-tax-returns", "permanent": true },
+    { "source": "/gst-advice.htm", "destination": "/services/gst-bas", "permanent": true },
+    { "source": "/project-finance.htm", "destination": "/services/project-finance", "permanent": true },
+    { "source": "/tax-law-compliance.htm", "destination": "/services/tax-compliance-forensic-accounting", "permanent": true },
+    { "source": "/assurance-advisory.htm", "destination": "/services/assurance-corporate-finance", "permanent": true },
+    { "source": "/corporation-administration.htm", "destination": "/services/corporate-administration", "permanent": true },
+    { "source": "/company-registration.htm", "destination": "/services/company-registration", "permanent": true }
+  ]
+}
