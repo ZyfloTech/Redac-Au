@@ -5,17 +5,13 @@ import LoopVideo from '../components/LoopVideo.astro';
 import Pic from '../components/Pic.astro';
 import Notch from '../components/Notch.astro';
 import Arrow from '../components/Arrow.astro';
+import ServiceRail from '../components/ServiceRail.astro';
 import Trust from '../components/Trust.astro';
 import InsightCard from '../components/InsightCard.astro';
 import Why from '../components/Why.astro';
 import Visit from '../components/Visit.astro';
 import Cta from '../components/Cta.astro';
-import { groups, servicesIn } from '../data/services';
 import { insights } from '../data/insights';
-
-const tilts = [15, -7, 20, 5, -10, -5, 10];
-let n = 0;
-const offer = groups.map((g) => ({ ...g, items: servicesIn(g.id).map((s) => ({ ...s, tilt: tilts[n++ % tilts.length] })) }));
 
 const values = [
   { image: 'smsf', line: 'Over 20 Years of Experience', note: 'In taxation, financial reporting, auditing and corporate finance.' },
@@ -25,8 +21,8 @@ const values = [
 ];
 
 const who = [
-  { image: 'tax-individual', alt: 'Woman working through documents at a desk', title: 'Individuals & Sole Traders', text: 'Income tax returns, ABN and GST help, and friendly advice at a time that suits you, including weekends and after hours.' },
-  { image: 'workshop', alt: 'Three people talking beside workshop equipment', title: 'Companies & Corporate Groups', text: 'Bookkeeping, financial statements, tax planning and corporate administration that keep management running smoothly.' },
+  { image: 'tax-individual', alt: 'Woman working at her desk beside a window', title: 'Individuals & Sole Traders', text: 'Income tax returns, ABN and GST help, and friendly advice at a time that suits you, including weekends and after hours.' },
+  { image: 'warehouse', alt: 'Two colleagues talking as they walk through a warehouse', title: 'Companies & Corporate Groups', text: 'Bookkeeping, financial statements, tax planning and corporate administration that keep management running smoothly.' },
   { image: 'partnership-trust', alt: 'Two people shaking hands over a desk', title: 'Partnerships, Trusts & SMSFs', text: 'The right agreements, deeds and annual accounts to protect business and family assets.' },
   { image: 'melbourne-aerial', alt: 'Melbourne parkland and city skyline from the air', title: 'International Clients', text: 'Australian tax, company registration and ASIC support for people and businesses anywhere in the world.' },
 ];
@@ -63,32 +59,7 @@ const steps = [
 
   <section class="layer">
     <div class="band" aria-hidden="true"></div>
-    <div class="wrap offer stack centre" id="services">
-      <div class="offer-head stack centre">
-        <h2 class="h2" data-reveal="words">Our <em>Services</em></h2>
-        <p class="soft" data-reveal="fade">Everything you need to report accurately, stay compliant and plan ahead.</p>
-      </div>
-      <div class="offer-groups stack centre">
-        {offer.map((g) => (
-          <div class="offer-group stack centre">
-            <h3 class="label soft" data-reveal="fade">{g.label}</h3>
-            <ul>
-              {g.items.map((s) => (
-                <li>
-                  <a class="offer-link h3" href={`/services/${s.slug}`}>
-                    <span>{s.name}<Arrow /></span>
-                    <div class="offer-pic" style={`transform: rotate(${s.tilt}deg)`}>
-                      <Pic name={s.thumb} alt="" widths={[320, 480]} sizes="280px" />
-                    </div>
-                  </a>
-                </li>
-              ))}
-            </ul>
-            <a class="go" href={`/services#${g.id}`}>Explore {g.label}<Arrow /></a>
-          </div>
-        ))}
-      </div>
-    </div>
+    <ServiceRail />
   </section>
 
   <section class="values dark">
@@ -98,7 +69,7 @@ const steps = [
       <div class="values-dots" aria-hidden="true">{values.map((_, i) => <i class={i === 0 ? 'on' : ''}></i>)}</div>
       <div class="values-lines">{values.map((v, i) => <h2 class="h2" data-slide={i}>{v.line}</h2>)}</div>
       <div class="wrap split values-side">
-        <p class="h4" data-reveal="fade">A reliable partner for your financial matters.</p>
+        <p class="h4" data-reveal="fade">Straight answers on tax, finance and company matters.</p>
         <div class="values-notes">{values.map((v, i) => <p class="label" data-slide={i}>{v.note}</p>)}</div>
       </div>
     </div>
@@ -109,7 +80,7 @@ const steps = [
     <div class="wrap who stack">
       <div class="stack centre head-centre">
         <p class="label soft" data-reveal="fade">Who we help</p>
-        <h2 class="h2" data-reveal="lines">We work with people who value <em class="block">accuracy, clarity and good advice.</em></h2>
+        <h2 class="h2" data-reveal="lines">Individuals, companies and trusts, <em class="block">here and overseas.</em></h2>
       </div>
       <div>
         <div class="who-list stack">
@@ -127,7 +98,7 @@ const steps = [
           <Pic name="texture" alt="" />
           <div class="stack">
             <p class="h3" data-reveal="lines">See how we support clients at every <em>stage of their plans.</em></p>
-            <a class="go" href="/who-we-help">See All Client Profiles<Arrow /></a>
+            <a class="go" href="/who-we-help">See Who We Help<Arrow /></a>
           </div>
         </div>
       </div>
@@ -135,7 +106,7 @@ const steps = [
   </section>
 
   <section class="approach">
-    <div class="wrap approach-head"><h2 class="h2" data-reveal="lines">A clear, personal <em>approach</em></h2></div>
+    <div class="wrap approach-head"><h2 class="h2" data-reveal="lines">How we <em>work with you</em></h2></div>
     {steps.map((s, i) => (
       <div class="step">
         {i > 0 && <div class="band low" aria-hidden="true"></div>}
@@ -176,5 +147,5 @@ const steps = [
 
   <Visit />
 
-  <Cta line="Talk to our" tone="best financial expert" text="This could be the start of something special. Let’s work together." />
+  <Cta line="Ready when" tone="you are" text="Call, email or send us a message. We will explain your options and what happens next." />
 </Base>

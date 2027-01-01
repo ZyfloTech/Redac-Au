@@ -228,14 +228,6 @@ function hovers() {
     el.addEventListener('blur', leave);
   };
 
-  all('.offer-link').forEach((el) => {
-    const go = (on: number) => {
-      gsap.to(all('.offer-pic', el), { opacity: on, duration: 0.3 * speed, ease: 'power2.out' });
-      gsap.to(el.querySelector('.arrow'), { opacity: on, x: on * 4, duration: 0.3 * speed, ease: 'power2.out' });
-    };
-    pair(el, () => go(1), () => go(0));
-  });
-
   all('.tile').forEach((el) => {
     const go = (on: number) => {
       gsap.to(one('.tile-media', el), { opacity: 1 - on, duration: 0.4 * speed, delay: 0.1 * speed, ease: glide, overwrite: true });
@@ -357,26 +349,33 @@ function filters() {
 
 /* Background video plays only while it is on screen */
 function videos() {
-  all<HTMLVideoElement>('video[data-loop]').forEach((v) => {
-    const btn = v.parentElement!.querySelector<HTMLButtonElement>('.pause');
-    let wanted = !reduced;
-    const label = () => {
-      btn?.setAttribute('aria-pressed', String(!wanted));
-      btn?.setAttribute('aria-label', wanted ? 'Pause background video' : 'Play background video');
-    };
-    const io = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting && wanted) v.play().catch(() => {});
+  // With reduced motion the poster image stays in place
+  if (reduced) return;
+  const io = new IntersectionObserver((seen) =>
+    seen.forEach(({ isIntersecting, target }) => {
+      const v = target as HTMLVideoElement;
+      if (isIntersecting) v.play().catch(() => {});
       else v.pause();
-    });
-    io.observe(v);
-    btn?.addEventListener('click', () => {
-      wanted = !wanted;
-      if (wanted) v.play().catch(() => {});
-      else v.pause();
-      label();
-    });
-    label();
+    }),
+  );
+  all<HTMLVideoElement>('video[data-loop]').forEach((v) => io.observe(v));
+}
+
+/* The moving list of services keeps the focused link in view for keyboard users */
+function rail() {
+  const view = one('.rail-view');
+  const run = one('.rail-run');
+  if (reduced || !view || !run) return;
+
+  // The list stops where it is, so shift it until the focused service sits in the middle
+  run.addEventListener('focusin', (e) => {
+    const link = e.target as HTMLElement;
+    if (!link.matches(':focus-visible')) return;
+    const at = new DOMMatrix(getComputedStyle(run).transform).m42;
+    const middle = link.getBoundingClientRect().top - run.getBoundingClientRect().top + link.offsetHeight / 2;
+    run.style.translate = `0 ${view.clientHeight / 2 - middle - at}px`;
   });
+  run.addEventListener('focusout', () => run.style.removeProperty('translate'));
 }
 
 /* A soft light follows the pointer across a card */
@@ -429,6 +428,7 @@ faqs();
 profiles();
 filters();
 videos();
+rail();
 hovers();
 
 if (!reduced) {
