@@ -27,25 +27,25 @@ export interface Service {
 
 export type GroupId = 'tax' | 'finance' | 'company';
 
-export const groups: { id: GroupId; label: string; serif: string; plain: string; text: string }[] = [
+export const groups: { id: GroupId; label: string; tone: string; plain: string; text: string }[] = [
   {
     id: 'tax',
     label: 'Tax & Accounting',
-    serif: 'Tax &',
+    tone: 'Tax &',
     plain: 'Accounting',
     text: 'Financial reports, tax returns, GST and compliance for individuals, sole traders, partnerships, trusts and companies.',
   },
   {
     id: 'finance',
     label: 'Finance & Advisory',
-    serif: 'Finance &',
+    tone: 'Finance &',
     plain: 'Advisory',
     text: 'Project finance, business plans, assurance and corporate finance for organisations making a significant decision.',
   },
   {
     id: 'company',
     label: 'Company Services',
-    serif: 'Company',
+    tone: 'Company',
     plain: 'Services',
     text: 'Registration, ASIC filings, corporate administration and liquidation, from the first form to the last.',
   },
@@ -60,7 +60,7 @@ export const services: Service[] = [
       'Financial reports and tax returns are essential for all companies, trusts, sole traders and partnerships. We prepare both, and keep you compliant.',
     thumb: 'tax-individual',
     thumbAlt: 'Accountant working through paperwork at her desk',
-    hero: 'glass-tower',
+    hero: 'facade',
     topText: 'Financial reports and tax returns for companies, trusts, sole traders and partnerships.',
     lead: 'Accurate, up-to-date reports and returns, prepared by people who know which deductions apply to you.',
     introTitle: 'A one-stop shop for your tax',
@@ -164,8 +164,8 @@ export const services: Service[] = [
     name: 'GST Advice & BAS',
     short:
       'GST is a broad-based, value-added tax on most goods and services consumed in Australia. We help you register, calculate and report it correctly.',
-    thumb: 'gst-advice',
-    thumbAlt: 'Two people completing a form next to a laptop',
+    thumb: 'desk',
+    thumbAlt: 'Blue folder, calculator and paper on a white desk',
     hero: 'skyscraper',
     topText: 'Clear advice on GST registration, calculation and payment, and the preparation of your BAS.',
     lead: 'Know what you owe, when it is due, and what you can claim back.',
@@ -177,8 +177,8 @@ export const services: Service[] = [
     blocks: [
       {
         title: 'GST Advice',
-        image: 'gst-advice',
-        alt: 'Hands completing paperwork beside a laptop',
+        image: 'desk',
+        alt: 'Blue folder, calculator and paper on a white desk',
         text: [
           'GST is charged to the end user of a good or service and collected by the supplier, which means your business has obligations it must understand and comply with.',
           'Whether you are a start-up or an established business, we give clear and concise advice on where you stand.',
@@ -279,8 +279,8 @@ export const services: Service[] = [
     name: 'Project Finance & Business Plans',
     short:
       'Specialised funding for the construction, development and operation of a project, with the business plan and forecasts to support it.',
-    thumb: 'project-finance',
-    thumbAlt: 'Timber-framed building under construction',
+    thumb: 'bridge',
+    thumbAlt: 'Road bridge under construction at dusk',
     hero: 'melbourne-aerial',
     topText: 'Project finance, business plans, cash flow forecasts and budgets.',
     lead: 'Funding structured around the project itself, backed by a plan that lenders and investors can follow.',
@@ -292,8 +292,8 @@ export const services: Service[] = [
     blocks: [
       {
         title: 'Project Finance',
-        image: 'project-finance',
-        alt: 'Building site with a telehandler lifting timber',
+        image: 'bridge',
+        alt: 'Concrete bridge under construction over an Australian river at dusk',
         text: [
           'Project finance funds the construction, development and operation of a particular project. It is typically used for capital-intensive work such as infrastructure and energy.',
           'The project is the main source of repayment for the debt and equity behind it, and its assets and cash flow act as the security. That is what makes this form of financing unique.',
@@ -325,8 +325,8 @@ export const services: Service[] = [
       },
       {
         title: 'Cash Flow Forecasts & Budgets',
-        image: 'cash-flow',
-        alt: 'Printed financial charts next to a calculator',
+        image: 'whiteboard',
+        alt: 'Two colleagues discussing a graph on a flip chart',
         text: [
           'A forecast estimates the money coming in and going out over a period. A budget plans how that money will be spent.',
           'Together they show how the business will generate and use cash, so you can fix a shortfall before it becomes serious.',
@@ -358,7 +358,7 @@ export const services: Service[] = [
       'Independent assurance, strategic business advice, and corporate finance solutions that help you maximise your business potential.',
     thumb: 'advisory',
     thumbAlt: 'Team working together around a table with laptops',
-    hero: 'glass-tower',
+    hero: 'facade',
     topText: 'Independent review, strategic advice and corporate finance for public, private and not-for-profit organisations.',
     lead: 'An objective view of your finances, and experienced advice on what to do next.',
     introTitle: 'We understand first, then advise',
@@ -471,8 +471,8 @@ export const services: Service[] = [
       },
       {
         title: 'Liquidation',
-        image: 'liquidation',
-        alt: 'Wooden gavel on a dark desk',
+        image: 'office',
+        alt: 'Empty boardroom overlooking the Melbourne skyline at dusk',
         text: [
           'Liquidation dissolves a company and distributes its assets. Shareholders can choose it voluntarily, or a court can order it because of insolvency or another legal reason.',
           'A liquidator is appointed to sell the assets and distribute the proceeds to creditors and shareholders. The process can be complex and may need court approval, so seek qualified legal advice before you begin.',
