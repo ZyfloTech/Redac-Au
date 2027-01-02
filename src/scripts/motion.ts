@@ -91,18 +91,25 @@ function reveals() {
     const kind = el.dataset.reveal;
     el.classList.add('ready');
     if (kind === 'words' || kind === 'lines') {
-      // Letters rise one after another. Words stay whole, so lines never break in the middle of one.
-      const split = SplitText.create(el, { type: 'words,chars' });
-      gsap.from(split.chars, {
-        opacity: 0,
-        yPercent: 45,
-        duration: 0.5,
-        delay: 0.1,
-        stagger: { amount: Math.min(0.9, split.chars.length * 0.016) },
-        ease: 'power2.out',
-        scrollTrigger: once(el),
-        onComplete: () => split.revert(),
-      });
+      // Letters rise one after another. The text is only cut up when it is about to show, which keeps the page
+      // quick to open. Loose letters are slightly wider, so the line breaks are fixed first.
+      gsap.set(el, { opacity: 0 });
+      const onEnter = () => {
+        const whole = SplitText.create(el, { type: 'lines' });
+        gsap.set(whole.lines, { whiteSpace: 'nowrap' });
+        const { chars } = SplitText.create(whole.lines, { type: 'words,chars', aria: 'none' });
+        gsap.set(el, { clearProps: 'opacity' });
+        gsap.from(chars, {
+          opacity: 0,
+          yPercent: 45,
+          duration: 0.5,
+          delay: 0.1,
+          stagger: { amount: Math.min(0.9, chars.length * 0.016) },
+          ease: 'power2.out',
+          onComplete: () => whole.revert(),
+        });
+      };
+      ScrollTrigger.create({ ...once(el), onEnter });
     } else gsap.from(el, { ...(kind === 'dim' ? { opacity: 0.5 } : { opacity: 0, y: 8 }), duration: 0.5, delay: 0.1, ease: glide, scrollTrigger: once(el) });
   });
 
@@ -362,5 +369,3 @@ if (!reduced) {
     ScrollTrigger.refresh();
   });
 }
-
-addEventListener('load', () => ScrollTrigger.refresh());
