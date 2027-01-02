@@ -49,7 +49,7 @@ For local testing, sign in with `ant auth login` or set `ANTHROPIC_API_KEY`, the
 
 ## Old addresses
 
-Links to the previous site's `.htm` pages redirect to their new pages through `vercel.json` (Vercel) and `public/_redirects` (Netlify, Cloudflare Pages).
+Links to the previous site's `.htm` pages redirect to their new pages through `vercel.json` (Vercel) and `public/_redirects` (Netlify, Cloudflare Pages). `public/_headers` lets browsers keep the site's images, styles and scripts, so later visits open faster.
 
 ## Media credits
 
