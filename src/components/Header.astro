@@ -1,17 +1,16 @@
 ---
 import { nav, site } from '../data/site';
-import Logo from './Logo.astro';
+import logo from '../assets/logo.svg?raw';
 
-const { dark = false } = Astro.props;
-const path = Astro.url.pathname.replace(/\.html$/, '').replace(/(.)\/$/, '$1').replace(/^\/index$/, '/');
-const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+type Props = { dark?: boolean; path: string };
+const { dark, path } = Astro.props;
 ---
 
 <header class:list={['nav', { 'on-dark': dark }]}>
   <div class="nav-bg"></div>
   <div class="nav-in">
     <div class="nav-top">
-      <a class="nav-logo" href="/" aria-label={`${site.name}, home`}><Logo /></a>
+      <a class="nav-logo" href="/" aria-label={`${site.name}, home`} set:html={logo} />
       <div class="nav-right">
         <p class="nav-address">{site.address.join(', ')}</p>
         <div class="nav-btn-wrap">
@@ -26,7 +25,7 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
     <div class="nav-menu" id="menu">
       <div class="nav-content">
         <nav class="nav-links" aria-label="Main">
-          {nav.map((n) => <a class="nav-link rise h3" href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</a>)}
+          {nav.map(([label, href]) => <a class="nav-link rise h3" href={href} aria-current={(href === '/' ? path === href : path.startsWith(href)) ? 'page' : undefined}>{label}</a>)}
         </nav>
         <div class="nav-info">
           <div>

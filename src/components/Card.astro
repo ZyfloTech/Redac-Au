@@ -1,0 +1,15 @@
+---
+import type { insights } from '../data/insights';
+import Pic from './Pic.astro';
+
+type Props = { item: (typeof insights)[number]; small?: boolean; filterable?: boolean };
+const { item, small, filterable } = Astro.props;
+---
+
+<a class:list={['card', { small }]} href={`/insights/${item.slug}`} data-category={filterable && item.category}>
+  <div class="media">
+    <Pic name={item.image} alt="" class="" sizes={small ? '(max-width: 991px) 100vw, 25vw' : '(max-width: 767px) 100vw, 50vw'} widths={[480, 900, 1400]} />
+    <div class="curtain"></div>
+  </div>
+  <h3 class="h4" data-reveal>{item.title}</h3>
+</a>

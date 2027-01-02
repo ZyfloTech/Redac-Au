@@ -1,48 +1,46 @@
 ---
-import Pic from './Pic.astro';
 import { services } from '../data/services';
+import Layer from './Layer.astro';
+import Pic from './Pic.astro';
 ---
 
-<section class="layer">
-  <div class="band" aria-hidden="true"></div>
-  <div class="wrap why stack">
-    <div class="split why-head">
-      <h2 class="h2" data-reveal="lines">Why clients <em class="block">choose Redac</em></h2>
-      <p class="soft" data-reveal="fade">One Melbourne team for your tax, your finances and your company, whether you live around the corner or on the other side of the world.</p>
+<Layer wrap="why stack">
+  <div class="split why-head">
+    <h2 class="h2" data-reveal="lines">Why clients <em class="block">choose Redac</em></h2>
+    <p class="soft" data-reveal>One Melbourne team for your tax, your finances and your company, whether you live around the corner or on the other side of the world.</p>
+  </div>
+  <div class="bento">
+    <div class="cell photo" data-glow>
+      <Pic name="desk" alt="Blue folder, calculator and paper on a tidy white desk" sizes="(max-width: 991px) 100vw, 58vw" />
+      <div>
+        <h3 class="h3">Appointments on weekends and after hours</h3>
+        <p>You should not have to take a day off to see your accountant. Tell us when you are free.</p>
+      </div>
     </div>
-    <div class="bento">
-      <div class="cell wide-cell photo" data-glow>
-        <Pic name="desk" alt="Blue folder, calculator and paper on a tidy white desk" sizes="(max-width: 991px) 100vw, 58vw" />
-        <div>
-          <h3 class="h3">Appointments on weekends and after hours</h3>
-          <p>You should not have to take a day off to see your accountant. Tell us when you are free.</p>
-        </div>
+    <div class="cell solid" data-glow>
+      <p class="count"><span data-count="20">20</span><sup>+</sup></p>
+      <div>
+        <h3 class="h3">Years of experience</h3>
+        <p>In taxation, financial reporting, business valuation, auditing and corporate finance.</p>
       </div>
-      <div class="cell mid-cell solid" data-glow>
-        <p class="count"><span data-count="20">20</span><sup>+</sup></p>
-        <div>
-          <h3 class="h3">Years of experience</h3>
-          <p>In taxation, financial reporting, business valuation, auditing and corporate finance.</p>
-        </div>
+    </div>
+    <div class="cell" data-glow>
+      <div class="duo" aria-hidden="true"><div class="wheel"></div><div class="wheel"></div></div>
+      <div>
+        <h3 class="h4">Accountants and a solicitor, together</h3>
+        <p>Get the tax view and the legal view from one team. Our solicitor has practised in Victoria for over 25 years.</p>
       </div>
-      <div class="cell" data-glow>
-        <div class="duo" aria-hidden="true"><div class="wheel"></div><div class="wheel"></div></div>
-        <div>
-          <h3 class="h4">Accountants and a solicitor, together</h3>
-          <p>Get the tax view and the legal view from one team. Our solicitor has practised in Victoria for over 25 years.</p>
-        </div>
+    </div>
+    <div class="cell" data-glow>
+      <div class="dots" aria-hidden="true"></div>
+      <div>
+        <h3 class="h4">Up to date with Australian tax law</h3>
+        <p>We follow federal and state changes, and tell you about the concessions and rebates you could be missing.</p>
       </div>
-      <div class="cell" data-glow>
-        <div class="dots" aria-hidden="true"></div>
-        <div>
-          <h3 class="h4">Up to date with Australian tax law</h3>
-          <p>We follow federal and state changes, and tell you about the concessions and rebates you could be missing.</p>
-        </div>
-      </div>
-      <div class="cell" data-glow>
-        <h3 class="h4">Everything under one roof</h3>
-        <div class="tags">{services.map((s) => <a href={`/services/${s.slug}`}>{s.name}</a>)}</div>
-      </div>
+    </div>
+    <div class="cell" data-glow>
+      <h3 class="h4">Everything under one roof</h3>
+      <div class="tags">{services.map((s) => <a href={`/services/${s.slug}`}>{s.name}</a>)}</div>
     </div>
   </div>
-</section>
+</Layer>

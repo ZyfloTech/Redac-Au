@@ -1,29 +1,22 @@
 ---
-import type { Faq } from '../data/service-seo';
+import Layer from './Layer.astro';
 
-interface Props {
-  title?: string;
-  intro: string;
-  items: Faq[];
-}
+type Props = { title?: string; intro: string; items: [string, string][] };
 const { title = 'Frequently Asked Questions', intro, items } = Astro.props;
 ---
 
-<section class="layer dark">
-  <div class="band" aria-hidden="true"></div>
-  <div class="wrap split faq">
-    <h2 class="h2" data-reveal="lines">{title}</h2>
-    <div class="stack">
-      <p class="soft" data-reveal="fade">{intro}</p>
-      <div class="faq-list">
-        {items.map((f, i) => (
-          <div class="faq-item" data-reveal="fade">
-            <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls={`faq-${i}`}>{f.q}<svg viewBox="0 0 16 16" stroke="currentColor" aria-hidden="true"><path d="M8 1v14M1 8h14"></path></svg></button></h3>
-            <div class="faq-a" id={`faq-${i}`}><p>{f.a}</p></div>
-          </div>
-        ))}
-      </div>
-      <slot />
+<Layer class="dark" wrap="split faq">
+  <h2 class="h2" data-reveal="lines">{title}</h2>
+  <div class="stack">
+    <p class="soft" data-reveal>{intro}</p>
+    <div class="faq-list">
+      {items.map(([question, answer], i) => (
+        <div class="faq-item" data-reveal>
+          <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls={`faq-${i}`}>{question}<svg viewBox="0 0 16 16" stroke="currentColor" aria-hidden="true"><path d="M8 1v14M1 8h14"></path></svg></button></h3>
+          <div class="faq-a" id={`faq-${i}`}><p>{answer}</p></div>
+        </div>
+      ))}
     </div>
+    <slot />
   </div>
-</section>
+</Layer>

@@ -1,9 +1,0 @@
----
-interface Props {
-  text: string;
-  light?: boolean;
-}
-const { text, light = false } = Astro.props;
----
-
-<div class:list={['toptext', { light }]}><div class="wrap split"><p>{text}</p></div></div>

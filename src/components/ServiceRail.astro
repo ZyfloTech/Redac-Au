@@ -1,18 +1,18 @@
 ---
 import { services } from '../data/services';
+import Layer from './Layer.astro';
 ---
 
-<div class="wrap offer" id="services">
+<Layer wrap="offer" id="services">
   <div class="offer-copy stack">
     <h2 class="h2" data-reveal="lines">Our services, <em class="block">all in one place.</em></h2>
-    <p class="soft" data-reveal="fade">From tax returns and BAS to project finance and company registration. Choose a service, or tell us what you need, wherever you are in the world.</p>
-    <div class="offer-btns" data-reveal="fade">
+    <p class="soft" data-reveal>From tax returns and BAS to project finance and company registration. Choose a service, or tell us what you need, wherever you are in the world.</p>
+    <div class="offer-btns" data-reveal>
       <a class="btn shine" href="/contact">Book a Consultation</a>
       <a class="btn shine quiet" href="/services">See All Services</a>
     </div>
   </div>
-
-  <div class="rail" data-rail>
+  <div class="rail">
     <div class="rail-view">
       <div class="rail-run">
         <ul>{services.map((s) => <li><a href={`/services/${s.slug}`}>{s.name}</a></li>)}</ul>
@@ -21,4 +21,4 @@ import { services } from '../data/services';
       </div>
     </div>
   </div>
-</div>
+</Layer>

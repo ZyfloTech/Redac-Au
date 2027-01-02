@@ -1,23 +1,17 @@
 ---
 import { nav, site } from '../data/site';
 import { services } from '../data/services';
-import Logo from './Logo.astro';
 import Notch from './Notch.astro';
 import Pic from './Pic.astro';
 
-const loop = [
-  { text: 'Let’s talk', image: 'melbourne' },
-  { text: 'Book a consultation', image: 'office' },
-  { text: 'Let’s talk', image: 'desk' },
-  { text: 'Book a consultation', image: 'melbourne-bridge' },
-];
+const loop = [['Let’s talk', 'melbourne'], ['Book a consultation', 'office'], ['Let’s talk', 'desk'], ['Book a consultation', 'melbourne-bridge']];
 ---
 
 <footer class="foot">
   <Notch href="#top" label="Back to top" to="up" />
   <a class="ticker" href="/contact" aria-label="Let’s talk. Book a consultation">
     <span class="ticker-run" aria-hidden="true">
-      {[...loop, ...loop, ...loop, ...loop].map((l) => <span>{l.text}<Pic name={l.image} alt="" class="" widths={[200]} sizes="90px" /></span>)}
+      {[loop, loop, loop, loop].flat().map(([text, image]) => <span>{text}<Pic name={image} alt="" class="" widths={[200]} sizes="90px" /></span>)}
     </span>
   </a>
   <div class="wrap">
@@ -30,11 +24,11 @@ const loop = [
             <button class="btn" type="submit">Get started</button>
           </div>
         </form>
-        <a class="foot-logo" href="/" aria-label={`${site.name}, home`}><Logo /></a>
+        <a class="foot-logo" href="/" aria-label={`${site.name}, home`}><svg viewBox="0 0 285.2 66" fill="currentColor" aria-hidden="true"><use href="#logo"></use></svg></a>
       </div>
       <nav class="foot-col" aria-label="Footer">
         <h2 class="label">Navigation</h2>
-        <ul>{nav.map((n) => <li><a class="rise" href={n.href}>{n.label}</a></li>)}</ul>
+        <ul>{nav.map(([label, href]) => <li><a class="rise" href={href}>{label}</a></li>)}</ul>
       </nav>
       <div class="foot-col">
         <h2 class="label">Services</h2>

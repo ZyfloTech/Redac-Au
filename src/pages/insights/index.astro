@@ -1,36 +1,31 @@
 ---
-import Base from '../../layouts/Base.astro';
-import TopText from '../../components/TopText.astro';
-import Pic from '../../components/Pic.astro';
-import InsightCard from '../../components/InsightCard.astro';
-import Cta from '../../components/Cta.astro';
-import { insights, categories } from '../../data/insights';
+import { Base, Card, Cta, Layer, Pic } from '../../components';
+import { categories, insights } from '../../data/insights';
 ---
 
-<Base title="Australian Tax & Business Guides" description="Plain-language Australian guides to GST and BAS, SMSFs, cash flow, project finance, registering a company with ASIC, and company liquidation.">
-  <TopText text="Short, practical guides to tax, finance and running a company in Australia." />
-
+<Base
+  title="Australian Tax & Business Guides"
+  description="Plain-language Australian guides to GST and BAS, SMSFs, cash flow, project finance, registering a company with ASIC, and company liquidation."
+  top="Short, practical guides to tax, finance and running a company in Australia."
+>
   <section class="layer alt news-hero">
     <Pic name="ribbed" alt="" eager quality={45} />
     <div class="wrap split">
       <h1 class="h1" data-reveal="lines"><em>Insights &amp;</em><br />Guides</h1>
-      <p data-reveal="fade">The questions we are asked most often, explained without the jargon.</p>
+      <p data-reveal>The questions we are asked most often, explained without the jargon.</p>
     </div>
   </section>
 
-  <section class="layer">
-    <div class="band" aria-hidden="true"></div>
-    <div class="wrap library stack">
-      <div class="stack filter">
-        <h2 class="label soft">Categories</h2>
-        <div>
-          <button type="button" value="" aria-pressed="true">All</button>
-          {categories.map((c) => <button type="button" value={c} aria-pressed="false">{c}</button>)}
-        </div>
+  <Layer wrap="library stack">
+    <div class="stack filter">
+      <h2 class="label soft">Categories</h2>
+      <div>
+        <button type="button" value="" aria-pressed="true">All</button>
+        {categories.map((c) => <button type="button" value={c} aria-pressed="false">{c}</button>)}
       </div>
-      <div class="library-grid">{insights.map((i) => <InsightCard item={i} filterable />)}</div>
     </div>
-  </section>
+    <div class="library-grid">{insights.map((i) => <Card item={i} filterable />)}</div>
+  </Layer>
 
   <Cta line="Have a question" tone="of your own?" text="Our advisers are always ready to help. Get in touch." />
 </Base>

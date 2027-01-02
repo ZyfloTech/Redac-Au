@@ -1,9 +1,5 @@
 ---
-interface Props {
-  line: string;
-  tone: string;
-  text: string;
-}
+type Props = { line: string; tone: string; text: string };
 const { line, tone, text } = Astro.props;
 ---
 
@@ -13,7 +9,7 @@ const { line, tone, text } = Astro.props;
   <div class="wheel r" aria-hidden="true"></div>
   <div class="wrap stack centre">
     <h2 class="h2" data-reveal="lines">{line} <em class="block">{tone}</em></h2>
-    <p class="soft" data-reveal="fade">{text}</p>
+    <p class="soft" data-reveal>{text}</p>
     <a class="btn" href="/contact">Contact Us</a>
   </div>
 </section>

@@ -16,15 +16,15 @@ npm run build    # writes the site to dist/
 
 | What | Where |
 | --- | --- |
-| Phone, email, address, team, statistics | `src/data/site.ts` |
-| Service pages | `src/data/services.ts` |
+| Phone, email, address, team, statistics, contact page questions | `src/data/site.ts` |
+| Service pages, with their search titles and questions | `src/data/services.ts` |
 | Insights guides | `src/data/insights.ts` |
-| Search titles, descriptions and questions on service pages | `src/data/service-seo.ts` |
-| Questions on the contact page | `src/data/faqs.ts` |
 | Photos | `src/assets/img` |
 | Background videos | `public/video` |
 | Colours, type and layout | `src/styles/global.css` |
 | Animation | `src/scripts/motion.ts` |
+
+Long texts are plain lines: `# Title`, `![what the photo shows](photo)`, `## List title` and `- list item`. Any other line is a paragraph.
 
 ## Settings
 

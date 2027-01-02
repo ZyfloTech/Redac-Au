@@ -1,26 +1,24 @@
 ---
-import Arrow from './Arrow.astro';
 import { site } from '../data/site';
+import Arrow from './Arrow.astro';
+import Layer from './Layer.astro';
 ---
 
-<section class="layer">
-  <div class="band" aria-hidden="true"></div>
-  <div class="wrap find">
-    <div class="find-panel dark">
-      <div class="find-map" role="img" aria-label="World map with Melbourne, Australia marked">
-        <img src="/world.svg" alt="" width="1440" height="544" loading="lazy" decoding="async" />
-        <div class="find-pin" aria-hidden="true"><span>Melbourne</span></div>
-      </div>
-      <div class="stack find-copy">
-        <h2 class="label soft">Find us</h2>
-        <p class="h2" data-reveal="lines">Based in Melbourne, <em>working with clients worldwide.</em></p>
-        <p class="soft" data-reveal="fade">Our office is in Derrimut, in Melbourne’s west, close to Deer Park, Truganina, Sunshine West and Laverton North. Wherever you are in the world, you can also work with us by phone and email.</p>
-        <address class="h4">{site.address[0]}<br />{site.address[1]}</address>
-        <div class="find-links">
-          <a class="btn" href="/contact">Get in touch</a>
-          <a class="go" href={site.map} target="_blank" rel="noopener">Get directions<Arrow /></a>
-        </div>
+<Layer wrap="find">
+  <div class="find-panel dark">
+    <div class="find-map" role="img" aria-label="World map with Melbourne, Australia marked">
+      <img src="/world.svg" alt="" width="1440" height="544" loading="lazy" decoding="async" />
+      <div class="find-pin" aria-hidden="true"><span>Melbourne</span></div>
+    </div>
+    <div class="stack find-copy">
+      <h2 class="label soft">Find us</h2>
+      <p class="h2" data-reveal="lines">Based in Melbourne, <em>working with clients worldwide.</em></p>
+      <p class="soft" data-reveal>Our office is in Derrimut, in Melbourne’s west, close to Deer Park, Truganina, Sunshine West and Laverton North. Wherever you are in the world, you can also work with us by phone and email.</p>
+      <address class="h4">{site.address[0]}<br />{site.address[1]}</address>
+      <div class="find-links">
+        <a class="btn" href="/contact">Get in touch</a>
+        <a class="go" href={site.map} target="_blank" rel="noopener">Get directions<Arrow /></a>
       </div>
     </div>
   </div>
-</section>
+</Layer>

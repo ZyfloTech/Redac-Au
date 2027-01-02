@@ -1,0 +1,97 @@
+---
+import '@fontsource-variable/instrument-sans/wght.css';
+import '../styles/global.css';
+import font from '@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url';
+import { business, site } from '../data/site';
+import { services } from '../data/services';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import Assistant from './Assistant.astro';
+
+/* "top" is the short line beside the logo */
+type Props = { title: string; description: string; top?: string; darkNav?: boolean; noindex?: boolean; crumbs?: string[][]; type?: 'website' | 'article'; schema?: object };
+const { title, description, top, darkNav, noindex, crumbs, type = 'website', schema } = Astro.props;
+
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/(.)\/$/, '$1').replace(/^\/index$/, '/');
+const link = (to: string) => new URL(to, site.url).href;
+const canonical = link(path);
+const image = link('/og.jpg');
+// Search results cut titles at about 60 characters, so the name is added only when it fits
+const branded = `${title} | ${site.name}`;
+const name = branded.length <= 60 ? branded : title;
+const website = { '@id': `${site.url}/#website` };
+const inLanguage = 'en-AU';
+
+const graph = [
+  {
+    '@type': 'AccountingService',
+    ...business,
+    name: site.name,
+    url: link('/'),
+    description: 'Melbourne accounting firm providing tax, accounting, finance and company services to individuals and businesses in Australia and worldwide.',
+    email: site.email,
+    telephone: '+61 3 8372 4008',
+    image,
+    logo: link('/apple-touch-icon.png'),
+    hasMap: site.map,
+    currenciesAccepted: 'AUD',
+    address: { '@type': 'PostalAddress', streetAddress: '10 Castro Way', addressLocality: 'Derrimut', addressRegion: 'VIC', postalCode: '3030', addressCountry: 'AU' },
+    areaServed: [{ '@type': 'City', name: 'Melbourne' }, { '@type': 'Country', name: 'Australia' }, { '@type': 'Place', name: 'Worldwide' }],
+    knowsAbout: services.map((s) => s.name),
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Services',
+      itemListElement: services.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.name, url: link(`/services/${s.slug}`) } })),
+    },
+  },
+  { '@type': 'WebSite', ...website, name: site.name, url: link('/'), inLanguage, publisher: business },
+  { '@type': 'WebPage', '@id': canonical, url: canonical, name, description, inLanguage, isPartOf: website, about: business },
+  crumbs && { '@type': 'BreadcrumbList', itemListElement: crumbs.map(([name, href], i) => ({ '@type': 'ListItem', position: i + 1, name, item: link(href) })) },
+  schema,
+].filter(Boolean);
+const og = { type, locale: 'en_AU', site_name: site.name, title: name, description, url: canonical, image, 'image:width': '1200', 'image:height': '630', 'image:alt': `${site.name} logo over the Melbourne skyline` };
+const ga = import.meta.env.PUBLIC_GA_ID;
+---
+
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{name}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    {Object.entries(og).map(([key, value]) => <meta property={`og:${key}`} content={value} />)}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content={darkNav ? '#1560d8' : '#ffffff'} />
+    <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <script is:inline>
+      // Hide reveal text only while the motion script is on its way; show it regardless if that fails
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const root = document.documentElement.classList;
+        root.add('motion');
+        addEventListener('load', () => setTimeout(() => document.querySelector('.ready') || root.remove('motion'), 3000));
+      }
+    </script>
+    <script is:inline type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })} />
+    {ga && <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${ga}`} />}
+    {ga && <script is:inline define:vars={{ ga }}>window.dataLayer = window.dataLayer || []; function gtag() { dataLayer.push(arguments); } gtag('js', new Date()); gtag('config', ga);</script>}
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="page">
+      <Header dark={darkNav} path={path} />
+      <main id="main">
+        {top && <div class:list={['toptext', { light: darkNav }]}><div class="wrap split"><p>{top}</p></div></div>}
+        <slot />
+      </main>
+      <Footer />
+    </div>
+    <Assistant />
+    <script>
+      import '../scripts/motion';
+    </script>
+  </body>
+</html>

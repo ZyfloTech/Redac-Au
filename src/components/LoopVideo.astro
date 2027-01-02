@@ -1,9 +1,6 @@
 ---
-interface Props {
-  name: string;
-  eager?: boolean;
-}
-const { name, eager = false } = Astro.props;
+type Props = { name: string; eager?: boolean };
+const { name, eager } = Astro.props;
 ---
 
 <video class="cover" data-loop muted loop playsinline preload={eager ? 'auto' : 'none'} poster={`/video/${name}.jpg`} aria-hidden="true" tabindex="-1">

@@ -1,63 +1,44 @@
 ---
-import Base from '../../layouts/Base.astro';
-import TopText from '../../components/TopText.astro';
-import Pic from '../../components/Pic.astro';
-import Crumbs from '../../components/Crumbs.astro';
-import Faq from '../../components/Faq.astro';
-import Arrow from '../../components/Arrow.astro';
-import Cta from '../../components/Cta.astro';
-import { services } from '../../data/services';
-import { serviceSeo } from '../../data/service-seo';
+import { Arrow, Base, Crumbs, Cta, Faq, Layer, Pic } from '../../components';
 import { insights } from '../../data/insights';
-import { site } from '../../data/site';
+import { services } from '../../data/services';
+import { business, site } from '../../data/site';
 
-export function getStaticPaths() {
-  return services.map((service) => ({ params: { slug: service.slug }, props: { service } }));
-}
+export const getStaticPaths = () => services.map((s) => ({ params: { slug: s.slug }, props: { s } }));
 
-const { service: s } = Astro.props;
-const seo = serviceSeo[s.slug];
-const guides = insights.filter((i) => i.service === s.slug);
-const siblings = services.filter((o) => o.group === s.group && o.slug !== s.slug);
-const crumbs = [
-  { name: 'Home', href: '/' },
-  { name: 'Services', href: '/services' },
-  { name: s.name, href: `/services/${s.slug}` },
+const { s } = Astro.props;
+const related = [
+  ...insights.filter((i) => i.service === s.slug).map((i) => [`/insights/${i.slug}`, `Guide: ${i.title}`]),
+  ...services.filter((o) => o.group === s.group && o !== s).map((o) => [`/services/${o.slug}`, o.name]),
 ];
+const crumbs = [['Home', '/'], ['Services', '/services'], [s.name, `/services/${s.slug}`]];
 const schema = {
   '@type': 'Service',
   name: s.name,
   serviceType: s.name,
   url: `${site.url}/services/${s.slug}`,
-  description: seo.description,
-  areaServed: [
-    { '@type': 'Country', name: 'Australia' },
-    { '@type': 'Place', name: 'Worldwide' },
-  ],
-  provider: { '@id': `${site.url}/#business` },
+  description: s.description,
+  areaServed: [{ '@type': 'Country', name: 'Australia' }, { '@type': 'Place', name: 'Worldwide' }],
+  provider: business,
 };
 ---
 
-<Base title={seo.title} description={seo.description} crumbs={crumbs} schema={schema}>
-  <TopText text={s.topText} />
+<Base title={s.title} description={s.description} top={s.topText} crumbs={crumbs} schema={schema}>
   <div class="fixed-media"><Pic name={s.hero} alt="" eager /></div>
 
   <section class="layer">
     <div class="wrap split svc-hero">
       <div><Crumbs items={crumbs} /><h1 class="h1" data-reveal="lines">{s.name}</h1></div>
-      <p class="h4" data-reveal="fade">{s.lead}</p>
+      <p class="h4" data-reveal>{s.lead}</p>
     </div>
   </section>
 
   <div class="window"></div>
 
-  <section class="layer">
-    <div class="band" aria-hidden="true"></div>
-    <div class="wrap svc-intro stack centre">
-      <h2 class="h1" data-reveal="lines">{s.introTitle}</h2>
-      <div class="stack centre">{s.intro.map((t) => <p class="h3" data-reveal="fade">{t}</p>)}</div>
-    </div>
-  </section>
+  <Layer wrap="svc-intro stack centre">
+    <h2 class="h1" data-reveal="lines">{s.introTitle}</h2>
+    <div class="stack centre">{s.intro.map((t) => <p class="h3" data-reveal>{t}</p>)}</div>
+  </Layer>
 
   <div class="layer dark">
     {s.blocks.map((b) => (
@@ -65,10 +46,10 @@ const schema = {
         <div class="wrap split">
           <div class="stack block-copy">
             <h2 class="h2" data-reveal="words">{b.title}</h2>
-            <div class="stack block-text">{b.text.map((t) => <p data-reveal="fade">{t}</p>)}</div>
-            {b.list && (
+            <div class="stack block-text">{b.text.map((t) => <p data-reveal>{t}</p>)}</div>
+            {b.list[0] && (
               <div class="stack block-list">
-                <h3 class="label">{b.listLabel}</h3>
+                <h3 class="label">{b.listTitle}</h3>
                 <ul class="h4 bullets">{b.list.map((l) => <li>{l}</li>)}</ul>
               </div>
             )}
@@ -79,26 +60,22 @@ const schema = {
     ))}
   </div>
 
-  <section class="layer">
-    <div class="band" aria-hidden="true"></div>
-    <div class="wrap split process">
-      <div><h2 class="h2" data-reveal="words">{s.processTitle}</h2></div>
-      <ol>{s.process.map((p, i) => <li><h3 class="h4">0{i + 1}<br />{p.title}</h3><p>{p.text}</p></li>)}</ol>
-    </div>
-  </section>
+  <Layer wrap="split process">
+    <div><h2 class="h2" data-reveal="words">{s.processTitle}</h2></div>
+    <ol>{s.process.map(([title, text], i) => <li><h3 class="h4">0{i + 1}<br />{title}</h3><p>{text}</p></li>)}</ol>
+  </Layer>
 
-  <Faq title="Common Questions" intro="Short answers to what clients ask us most about this service." items={seo.faqs} />
+  <Faq title="Common Questions" intro="Short answers to what clients ask us most about this service." items={s.faqs} />
 
   <section class="layer ribbed">
     <Pic name="ribbed" alt="" quality={45} />
     <div class="wrap split benefits">
-      <h2 class="label" data-reveal="fade">Who this service suits</h2>
+      <h2 class="label" data-reveal>Who this service suits</h2>
       <div>
-        <p class="h3" data-reveal="fade">{s.benefits}</p>
+        <p class="h3" data-reveal>{s.benefits}</p>
         <div class="stack related">
           <h3 class="label">Related</h3>
-          {guides.map((g) => <a class="go" href={`/insights/${g.slug}`}>Guide: {g.title}<Arrow /></a>)}
-          {siblings.map((o) => <a class="go" href={`/services/${o.slug}`}>{o.name}<Arrow /></a>)}
+          {related.map(([href, label]) => <a class="go" href={href}>{label}<Arrow /></a>)}
         </div>
       </div>
     </div>

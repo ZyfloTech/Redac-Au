@@ -2,8 +2,4 @@
 import { stats } from '../data/site';
 ---
 
-<dl class="stats">
-  {stats.map((s) => (
-    <div data-reveal="fade"><dt class="h4">{s.label}</dt><dd data-count={s.value}>{s.value}</dd></div>
-  ))}
-</dl>
+<dl class="stats">{stats.map(([value, label]) => <div data-reveal><dt class="h4">{label}</dt><dd data-count={value}>{value}</dd></div>)}</dl>

@@ -1,18 +1,8 @@
 ---
-export interface Crumb {
-  name: string;
-  href: string;
-}
-interface Props {
-  items: Crumb[];
-}
+type Props = { items: string[][] };
 const { items } = Astro.props;
 ---
 
 <nav class="crumbs" aria-label="Breadcrumb">
-  <ol>
-    {items.map((c, i) => (
-      <li>{i < items.length - 1 ? <a class="rise" href={c.href}>{c.name}</a> : <span aria-current="page">{c.name}</span>}</li>
-    ))}
-  </ol>
+  <ol>{items.map(([name, href], i) => <li>{items[i + 1] ? <a class="rise" href={href}>{name}</a> : <span aria-current="page">{name}</span>}</li>)}</ol>
 </nav>

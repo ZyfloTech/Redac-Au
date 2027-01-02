@@ -1,9 +1,5 @@
 ---
-import Base from '../layouts/Base.astro';
-import TopText from '../components/TopText.astro';
-import LoopVideo from '../components/LoopVideo.astro';
-import Pic from '../components/Pic.astro';
-import Cta from '../components/Cta.astro';
+import { Base, Cta, LoopVideo, Pic } from '../components';
 
 const profiles = [
   {
@@ -36,9 +32,8 @@ const profiles = [
 <Base
   title="Who We Help in Australia & Worldwide"
   description="Accounting and tax help for individuals, sole traders, companies, partnerships, trusts and SMSFs in Australia, and for clients anywhere in the world."
+  top="Individuals, sole traders, partnerships, trusts, companies and not-for-profits, in Australia and worldwide."
 >
-  <TopText text="Individuals, sole traders, partnerships, trusts, companies and not-for-profits, in Australia and worldwide." />
-
   <section class="reveal-hero">
     <div class="reveal-mask">
       <div class="wrap">
@@ -49,7 +44,7 @@ const profiles = [
     <div class="reveal-pin">
       <Pic name="melbourne" alt="Melbourne skyline at dusk above the Yarra River" eager />
       <div class="reveal-cap">
-        <div class="wrap split" data-reveal="fade">
+        <div class="wrap split" data-reveal>
           <p>We recognise that each client has different goals and objectives.</p>
           <h2 class="h2">Who we<br />work with</h2>
         </div>
@@ -66,8 +61,8 @@ const profiles = [
           <div class="stack profile-copy">
             <h2 class="h2" data-reveal="lines">{p.title}</h2>
             <div class="stack">
-              <p data-reveal="fade">{p.text}</p>
-              <ul class="h4 bullets" data-reveal="fade">{p.list.map((l) => <li>{l}</li>)}</ul>
+              <p data-reveal>{p.text}</p>
+              <ul class="h4 bullets" data-reveal>{p.list.map((l) => <li>{l}</li>)}</ul>
             </div>
           </div>
         </div>

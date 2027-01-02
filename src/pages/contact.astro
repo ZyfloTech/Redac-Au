@@ -1,45 +1,43 @@
 ---
-import Base from '../layouts/Base.astro';
-import TopText from '../components/TopText.astro';
-import Pic from '../components/Pic.astro';
-import Arrow from '../components/Arrow.astro';
-import Stats from '../components/Stats.astro';
-import Faq from '../components/Faq.astro';
-import Trust from '../components/Trust.astro';
-import { site } from '../data/site';
+import { Arrow, Base, Faq, Pic, Stats, Trust } from '../components';
+import { faqs, site } from '../data/site';
 import { services } from '../data/services';
-import { faqs } from '../data/faqs';
 
-const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || '';
+const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || undefined;
+const fields = [
+  { id: 'first', name: 'First name', autocomplete: 'given-name', required: true },
+  { id: 'last', name: 'Last name', autocomplete: 'family-name' },
+  { id: 'phone', name: 'Phone', type: 'tel', autocomplete: 'tel', required: true },
+  { id: 'email', name: 'Email', type: 'email', autocomplete: 'email', required: true },
+] as const;
 ---
 
-<Base title="Contact Our Melbourne Accountants" description="Call (03) 8372 4008 or visit us at 10 Castro Way, Derrimut. Ask about tax, accounting, finance or company registration, including after hours.">
-  <TopText text="Tell us what you need. We work with clients in Australia and around the world." />
-
+<Base
+  title="Contact Our Melbourne Accountants"
+  description="Call (03) 8372 4008 or visit us at 10 Castro Way, Derrimut. Ask about tax, accounting, finance or company registration, including after hours."
+  top="Tell us what you need. We work with clients in Australia and around the world."
+>
   <section class="layer ribbed">
     <Pic name="ribbed" alt="" eager quality={45} />
     <div class="wrap contact stack">
       <h1 class="h1" data-reveal="lines">Contact Us</h1>
       <div class="split">
         <div class="stack contact-info">
-          <p data-reveal="fade">Talk to our team about your tax, accounting or business plans, and find out how we can help.</p>
+          <p data-reveal>Talk to our team about your tax, accounting or business plans, and find out how we can help.</p>
           <div class="stack contact-list">
-            <div data-reveal="fade"><h2 class="label">Call us</h2><a class="h4 rise" href={site.phoneHref}>{site.phone}</a><p class="soft">From outside Australia: +61 3 8372 4008</p></div>
-            <div data-reveal="fade"><h2 class="label">Email us</h2><a class="h4 rise" href={`mailto:${site.email}`}>{site.email}</a></div>
-            <div data-reveal="fade">
+            <div data-reveal><h2 class="label">Call us</h2><a class="h4 rise" href={site.phoneHref}>{site.phone}</a><p class="soft">From outside Australia: +61 3 8372 4008</p></div>
+            <div data-reveal><h2 class="label">Email us</h2><a class="h4 rise" href={`mailto:${site.email}`}>{site.email}</a></div>
+            <div data-reveal>
               <h2 class="label">Address</h2>
               <address class="h4">{site.address.map((l) => <>{l}<br /></>)}</address>
               <a class="go" href={site.map} target="_blank" rel="noopener">Get directions<Arrow /></a>
             </div>
           </div>
         </div>
-        <form class="stack form" id="contact-form" action={endpoint || undefined} method="post" data-endpoint={endpoint} data-email={site.email} data-reveal="fade">
+        <form class="stack form" id="contact-form" action={endpoint} method="post" data-email={site.email} data-reveal>
           <h2 class="h4">Send us a message</h2>
           <div class="form-grid">
-            <div class="field"><label class="label" for="first">First name*</label><input class="input" id="first" name="First name" autocomplete="given-name" required /></div>
-            <div class="field"><label class="label" for="last">Last name</label><input class="input" id="last" name="Last name" autocomplete="family-name" /></div>
-            <div class="field"><label class="label" for="phone">Phone*</label><input class="input" id="phone" name="Phone" type="tel" autocomplete="tel" required /></div>
-            <div class="field"><label class="label" for="email">Email*</label><input class="input" id="email" name="Email" type="email" autocomplete="email" required /></div>
+            {fields.map((f) => <div class="field"><label class="label" for={f.id}>{f.name}{'required' in f && '*'}</label><input class="input" {...f} /></div>)}
             <div class="field full">
               <label class="label" for="interest">What are you interested in?</label>
               <select class="input" id="interest" name="Interested in"><option value="">Choose a service</option>{services.map((s) => <option>{s.name}</option>)}</select>
@@ -62,8 +60,8 @@ const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || '';
         <Stats />
       </div>
       <div class="proof-text">
-        <p data-reveal="fade">Our team combines financial and legal expertise. Our accountants cover taxation, reporting, business valuation, forensic accounts, auditing and corporate finance, and our solicitor has practised in Victoria for over 25 years.</p>
-        <p data-reveal="fade">We focus on personal solutions that meet the specific needs of each client, and we aim to make things as easy as possible for you.</p>
+        <p data-reveal>Our team combines financial and legal expertise. Our accountants cover taxation, reporting, business valuation, forensic accounts, auditing and corporate finance, and our solicitor has practised in Victoria for over 25 years.</p>
+        <p data-reveal>We focus on personal solutions that meet the specific needs of each client, and we aim to make things as easy as possible for you.</p>
       </div>
     </div>
   </section>
@@ -81,8 +79,9 @@ const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || '';
 <script>
   const form = document.querySelector<HTMLFormElement>('#contact-form')!;
   const note = form.querySelector<HTMLElement>('.form-note')!;
-  const button = form.querySelector<HTMLButtonElement>('button')!;
-  const { endpoint, email } = form.dataset;
+  const button = form.querySelector('button')!;
+  const endpoint = form.getAttribute('action');
+  const { email } = form.dataset;
 
   const prefill = new URLSearchParams(location.search).get('email');
   if (prefill) form.querySelector<HTMLInputElement>('#email')!.value = prefill;
@@ -99,23 +98,20 @@ const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || '';
 
     if (!endpoint) {
       const body = [...data].filter(([k, v]) => k !== '_gotcha' && v).map(([k, v]) => `${k}: ${v}`).join('\n');
-      const subject = `Website enquiry from ${data.get('First name')}`;
-      location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      say(`Your email app should now open with your message ready to send. If it does not, please email ${email}.`);
-      return;
+      location.href = `mailto:${email}?subject=${encodeURIComponent(`Website enquiry from ${data.get('First name')}`)}&body=${encodeURIComponent(body)}`;
+      return say(`Your email app should now open with your message ready to send. If it does not, please email ${email}.`);
     }
 
     button.disabled = true;
     say('Sending your message…');
     try {
       const res = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
-      if (!res.ok) throw new Error(String(res.status));
+      if (!res.ok) throw res.status;
       form.reset();
       say('Thank you. We have received your message and will be in touch.');
     } catch {
       say(`We could not send your message. Please try again, or email ${email}.`);
-    } finally {
-      button.disabled = false;
     }
+    button.disabled = false;
   });
 </script>

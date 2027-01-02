@@ -1,46 +1,32 @@
 ---
-import Base from '../layouts/Base.astro';
-import TopText from '../components/TopText.astro';
-import LoopVideo from '../components/LoopVideo.astro';
-import Pic from '../components/Pic.astro';
-import Notch from '../components/Notch.astro';
-import Arrow from '../components/Arrow.astro';
-import ServiceRail from '../components/ServiceRail.astro';
-import Trust from '../components/Trust.astro';
-import InsightCard from '../components/InsightCard.astro';
-import Why from '../components/Why.astro';
-import Visit from '../components/Visit.astro';
-import Cta from '../components/Cta.astro';
+import { Arrow, Base, Card, Cta, Layer, LoopVideo, Notch, Pic, ServiceRail, Trust, Visit, Why } from '../components';
 import { insights } from '../data/insights';
 
 const values = [
-  { image: 'smsf', line: 'Over 20 Years of Experience', note: 'In taxation, financial reporting, auditing and corporate finance.' },
-  { image: 'office', line: 'Accounting & Legal Expertise', note: 'Accountants and a practising solicitor on one team.' },
-  { image: 'melbourne', line: 'Based in Melbourne, Clients Worldwide', note: 'An Australian firm, open to clients from every country.' },
-  { image: 'facade', line: 'Personal, Practical & Timely Advice', note: 'Solutions shaped around the needs of each client.' },
+  ['smsf', 'Over 20 Years of Experience', 'In taxation, financial reporting, auditing and corporate finance.'],
+  ['office', 'Accounting & Legal Expertise', 'Accountants and a practising solicitor on one team.'],
+  ['melbourne', 'Based in Melbourne, Clients Worldwide', 'An Australian firm, open to clients from every country.'],
+  ['facade', 'Personal, Practical & Timely Advice', 'Solutions shaped around the needs of each client.'],
 ];
-
 const who = [
   { image: 'tax-individual', alt: 'Woman working at her desk beside a window', title: 'Individuals & Sole Traders', text: 'Income tax returns, ABN and GST help, and friendly advice at a time that suits you, including weekends and after hours.' },
   { image: 'warehouse', alt: 'Two colleagues talking as they walk through a warehouse', title: 'Companies & Corporate Groups', text: 'Bookkeeping, financial statements, tax planning and corporate administration that keep management running smoothly.' },
   { image: 'partnership-trust', alt: 'Two people shaking hands over a desk', title: 'Partnerships, Trusts & SMSFs', text: 'The right agreements, deeds and annual accounts to protect business and family assets.' },
   { image: 'melbourne-aerial', alt: 'Melbourne parkland and city skyline from the air', title: 'International Clients', text: 'Australian tax, company registration and ASIC support for people and businesses anywhere in the world.' },
 ];
-
 const steps = [
-  { n: '01', title: 'Understand your needs', text: 'Each client has different goals. We take the time to understand yours, along with your structure and obligations, before we recommend anything.', video: 'meeting' },
-  { n: '02', title: 'Give clear advice', text: 'We explain your options in plain language, with practical recommendations that help you reach your objectives efficiently and cost-effectively.', image: 'tax-corporate', alt: 'Three colleagues smiling during a review meeting' },
-  { n: '03', title: 'Keep you up to date', text: 'Tax rules change. We keep you informed when they do, and advise on the right steps to take, so your business stays compliant as it grows.', image: 'handshake', alt: 'Two people shaking hands in a bright office' },
+  { title: 'Understand your needs', text: 'Each client has different goals. We take the time to understand yours, along with your structure and obligations, before we recommend anything.', video: 'meeting' },
+  { title: 'Give clear advice', text: 'We explain your options in plain language, with practical recommendations that help you reach your objectives efficiently and cost-effectively.', image: 'tax-corporate', alt: 'Three colleagues smiling during a review meeting' },
+  { title: 'Keep you up to date', text: 'Tax rules change. We keep you informed when they do, and advise on the right steps to take, so your business stays compliant as it grows.', image: 'handshake', alt: 'Two people shaking hands in a bright office' },
 ];
 ---
 
 <Base
   title="Accountants in Derrimut, Melbourne"
   description="Melbourne accountants for tax returns, BAS, financial reports, project finance and company registration. Helping clients in Australia and worldwide."
+  top="Based in Melbourne. Working with individuals, trusts and companies worldwide."
   darkNav
 >
-  <TopText light text="Based in Melbourne. Working with individuals, trusts and companies worldwide." />
-
   <section class="hero dark">
     <div class="hero-bg"><LoopVideo name="hero" eager /></div>
     <div class="hero-shade" aria-hidden="true"></div>
@@ -54,56 +40,50 @@ const steps = [
     <div class="hero-foot">
       <div class="wrap split"><p data-hero="note">More than 640 happy clients, and over 20 years of experience.</p></div>
     </div>
-    <Notch href="#services" label="Go to our services" to="down" />
+    <Notch href="#services" label="Go to our services" />
   </section>
 
-  <section class="layer">
-    <div class="band" aria-hidden="true"></div>
-    <ServiceRail />
-  </section>
+  <ServiceRail />
 
   <section class="values dark">
     <div class="values-pin">
-      {values.map((v, i) => <div class="cover" data-slide={i}><Pic name={v.image} alt="" /></div>)}
+      {values.map(([image], i) => <div class="cover" data-slide={i}><Pic name={image} alt="" /></div>)}
       <div class="values-wheel"><div class="wheel"></div></div>
-      <div class="values-dots" aria-hidden="true">{values.map((_, i) => <i class={i === 0 ? 'on' : ''}></i>)}</div>
-      <div class="values-lines">{values.map((v, i) => <h2 class="h2" data-slide={i}>{v.line}</h2>)}</div>
+      <div class="values-dots" aria-hidden="true">{values.map((_, i) => <i class:list={[{ on: !i }]}></i>)}</div>
+      <div class="values-lines">{values.map(([, line], i) => <h2 class="h2" data-slide={i}>{line}</h2>)}</div>
       <div class="wrap split values-side">
-        <p class="h4" data-reveal="fade">Straight answers on tax, finance and company matters.</p>
-        <div class="values-notes">{values.map((v, i) => <p class="label" data-slide={i}>{v.note}</p>)}</div>
+        <p class="h4" data-reveal>Straight answers on tax, finance and company matters.</p>
+        <div class="values-notes">{values.map(([, , note], i) => <p class="label" data-slide={i}>{note}</p>)}</div>
       </div>
     </div>
   </section>
 
-  <section class="layer">
-    <div class="band" aria-hidden="true"></div>
-    <div class="wrap who stack">
-      <div class="stack centre head-centre">
-        <p class="label soft" data-reveal="fade">Who we help</p>
-        <h2 class="h2" data-reveal="lines">Individuals, companies and trusts, <em class="block">here and overseas.</em></h2>
-      </div>
-      <div>
-        <div class="who-list stack">
-          {who.map((w) => (
-            <div class="split who-card">
-              <div class="media"><Pic name={w.image} alt={w.alt} sizes="(max-width: 767px) 100vw, 50vw" /></div>
-              <div class="stack">
-                <h3 class="h3" data-reveal="fade">{w.title}</h3>
-                <p class="soft" data-reveal="fade">{w.text}</p>
-              </div>
+  <Layer wrap="who stack">
+    <div class="stack centre head-centre">
+      <p class="label soft" data-reveal>Who we help</p>
+      <h2 class="h2" data-reveal="lines">Individuals, companies and trusts, <em class="block">here and overseas.</em></h2>
+    </div>
+    <div>
+      <div class="who-list stack">
+        {who.map((w) => (
+          <div class="split who-card">
+            <div class="media"><Pic name={w.image} alt={w.alt} sizes="(max-width: 767px) 100vw, 50vw" /></div>
+            <div class="stack">
+              <h3 class="h3" data-reveal>{w.title}</h3>
+              <p class="soft" data-reveal>{w.text}</p>
             </div>
-          ))}
-        </div>
-        <div class="split who-cta dark">
-          <Pic name="texture" alt="" />
-          <div class="stack">
-            <p class="h3" data-reveal="lines">See how we support clients at every <em>stage of their plans.</em></p>
-            <a class="go" href="/who-we-help">See Who We Help<Arrow /></a>
           </div>
+        ))}
+      </div>
+      <div class="split who-cta dark">
+        <Pic name="texture" alt="" />
+        <div class="stack">
+          <p class="h3" data-reveal="lines">See how we support clients at every <em>stage of their plans.</em></p>
+          <a class="go" href="/who-we-help">See Who We Help<Arrow /></a>
         </div>
       </div>
     </div>
-  </section>
+  </Layer>
 
   <section class="approach">
     <div class="wrap approach-head"><h2 class="h2" data-reveal="lines">How we <em>work with you</em></h2></div>
@@ -113,8 +93,8 @@ const steps = [
         <div class="wrap split">
           <div class="stack step-copy">
             <div>
-              <p class="h3 step-num" data-reveal="fade">{s.n}</p>
-              <h3 class="h3" data-reveal="fade">{s.title}</h3>
+              <p class="h3 step-num" data-reveal>0{i + 1}</p>
+              <h3 class="h3" data-reveal>{s.title}</h3>
             </div>
             <p data-reveal="dim">{s.text}</p>
           </div>
@@ -128,24 +108,19 @@ const steps = [
   </section>
 
   <Why />
-
   <Trust />
 
-  <section class="layer alt">
-    <div class="band" aria-hidden="true"></div>
-    <div class="wrap news stack">
-      <div class="split news-head">
-        <h2 class="h2" data-reveal="lines"><em>Insights &amp;</em><br />Guides</h2>
-        <p class="soft" data-reveal="fade">Plain explanations of the tax, finance and company questions our clients ask, so you can make confident decisions.</p>
-      </div>
-      <div class="split news-grid">
-        <InsightCard item={insights[0]} />
-        <div class="split small-pair">{insights.slice(1, 3).map((i) => <InsightCard item={i} small />)}</div>
-      </div>
+  <Layer class="alt" wrap="news stack">
+    <div class="split news-head">
+      <h2 class="h2" data-reveal="lines"><em>Insights &amp;</em><br />Guides</h2>
+      <p class="soft" data-reveal>Plain explanations of the tax, finance and company questions our clients ask, so you can make confident decisions.</p>
     </div>
-  </section>
+    <div class="split news-grid">
+      <Card item={insights[0]} />
+      <div class="split small-pair">{insights.slice(1, 3).map((i) => <Card item={i} small />)}</div>
+    </div>
+  </Layer>
 
   <Visit />
-
   <Cta line="Ready when" tone="you are" text="Call, email or send us a message. We will explain your options and what happens next." />
 </Base>
